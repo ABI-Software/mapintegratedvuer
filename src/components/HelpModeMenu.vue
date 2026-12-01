@@ -163,12 +163,12 @@ export default {
     background-color: #fff !important;
   }
 
-  :deep(.el-select__popper.el-popper[data-popper-placement^=bottom] .el-popper__arrow:before) {
+  :deep(.el-select__popper.el-popper[data-popper-placement^='bottom'] .el-popper__arrow:before) {
     border-bottom-color: transparent !important;
     border-right-color: transparent !important;
   }
 
-  :deep(.el-select__popper.el-popper[data-popper-placement^=top] .el-popper__arrow:before) {
+  :deep(.el-select__popper.el-popper[data-popper-placement^='top'] .el-popper__arrow:before) {
     border-top-color: transparent !important;
     border-left-color: transparent !important;
   }
