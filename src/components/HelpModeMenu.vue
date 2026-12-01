@@ -156,6 +156,22 @@ export default {
   .el-select {
     flex: 1;
   }
+
+  // Integration fix for dropdown arrow
+  :deep(.el-select__popper .el-popper__arrow::before) {
+    border: 1px solid var(--el-border-color-light) !important;
+    background-color: #fff !important;
+  }
+
+  :deep(.el-select__popper.el-popper[data-popper-placement^=bottom] .el-popper__arrow:before) {
+    border-bottom-color: transparent !important;
+    border-right-color: transparent !important;
+  }
+
+  :deep(.el-select__popper.el-popper[data-popper-placement^=top] .el-popper__arrow:before) {
+    border-top-color: transparent !important;
+    border-left-color: transparent !important;
+  }
 }
 
 .help-mode-menu-actions {
