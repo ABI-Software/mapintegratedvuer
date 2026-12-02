@@ -608,6 +608,8 @@ import { useSettingsStore } from '../stores/settings';
 import { useSplitFlowStore } from '../stores/splitFlow';
 import { MapSvgIcon, MapSvgSpriteColor } from '@abi-software/svg-sprite';
 import SearchControls from './SearchControls.vue';
+import HelpModeMenu from './HelpModeMenu.vue';
+import { helpModeDirective, isElementVisible } from '@abi-software/map-utilities';
 import ScreenshotPopover from './ScreenshotPopover.vue';
 import HelpModeMenu from './HelpModeMenu.vue';
 import { helpModeDirective, isElementVisible } from '@abi-software/map-utilities';
@@ -649,6 +651,13 @@ export default {
     showIcons: {
       type: Boolean,
       default: false,
+    },
+    /**
+     * Function returning the options of the help menu, `{ views, getAreas }`.
+     */
+    helpModeProvider: {
+      type: Function,
+      default: () => ({ views: [], getAreas: () => [] }),
     },
     /**
      * Async function capturing a screenshot of all visible views.
