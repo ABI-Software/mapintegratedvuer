@@ -267,8 +267,12 @@ export default {
       if (this.$refs.sideBar) {
         this.$refs.sideBar.tabClicked({ id: 4, type: 'cellCardExplorer' });
         this.$refs.sideBar.setDrawerOpen(true);
-        if (payload && (payload.filters?.length || payload.query)) {
-          this.$refs.sideBar.openCellCardExplorerSearch(payload.filters || [], payload.query || '');
+        if (payload && (payload.filters?.length || payload.query || payload.cellTypeId)) {
+          this.$refs.sideBar.openCellCardExplorerSearch(
+            payload.filters || [],
+            payload.query || '',
+            payload.cellTypeId || '',
+          );
         }
       }
     },
@@ -1027,7 +1031,7 @@ export default {
             event: 'interaction_event',
             event_name: 'portal_maps_action_filter',
             category: filterValues,
-            location: 'map_sidebar_cell_card_filter',
+            location: 'map_sidebar_cell_type_filter',
           });
         }
 
@@ -1036,7 +1040,7 @@ export default {
             event: 'interaction_event',
             event_name: 'portal_maps_action_search',
             category: searchValue,
-            location: 'map_sidebar_cell_card_search',
+            location: 'map_sidebar_cell_type_search',
           });
         }
       }
@@ -1265,7 +1269,7 @@ export default {
       // - sidebar component is loaded
       // - if sidebar state is not restored yet
       const sidebarState = state?.sidebar;
-      // Restore Cell Card Explorer
+      // Restore Cell Type Explorer
       if (sidebarState?.activeTabId === 4) {
         this.showCellCards = true;
       }
@@ -1587,7 +1591,9 @@ export default {
         CELL_CARDS_API: this.settingsStore.cellCardsApi,
         CELL_CARDS_SOURCE_ID: this.settingsStore.cellCardsSourceId,
         CELL_CARDS_JSON_API: this.settingsStore.cellCardsJsonApi,
+        NERVOSENSUS_URL: this.settingsStore.nervoSensusUrl,
         CELL_CARDS_DATA_SOURCE: this.settingsStore.cellCardsDataSource,
+        CELL_CARDS_COMPARE: this.settingsStore.cellCardsCompare,
       };
     },
     entries: function () {

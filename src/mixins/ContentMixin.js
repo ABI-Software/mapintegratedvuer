@@ -223,7 +223,7 @@ export default {
         if (resource.eventType == 'click') {
           result.eventType = 'selected';
           if (resource.feature.type == 'marker') {
-            // Cell card explorer - cell type markers
+            // Cell type explorer - cell type markers
             if (!resource.feature['dataset-terms']) {
               returnedAction = {
                 type: 'OpenCellCardExplorer',

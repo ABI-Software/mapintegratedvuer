@@ -51,6 +51,41 @@ import RetrieveContextCardMixin from '../mixins/RetrieveContextCardMixin.js';
  * // A single pane, by entry id
  * this.$refs.map.captureScreenshot({ paneId: 1, scale: 2 });
  * ```
+ *
+ * ## Cell Type Explorer URL
+ *
+ * The sidebar's Cell Type Explorer can be opened from the page URL, e.g. from links in the
+ * NervoSensus app. All parameters are optional; any of them opens the Cell Type Explorer, on
+ * the map given by the other parameters (e.g. `type=ac`) or the default map.
+ *
+ * | Parameter | Example | Opens |
+ * | --- | --- | --- |
+ * | `celltype` | `npokb:916` | The card of this cell type (npokb CURIE). It is opened even when the search or filters below would hide it. |
+ * | `celltype_search` | `pvalb` | The search text |
+ * | `celltype_species` | `mouse,human` | Species filters (comma-separated) |
+ * | `celltype_soma` | `dorsal root ganglion` | Soma location filters (comma-separated) |
+ * | `celltype_gene` | `pvalb` | Gene filters (comma-separated) |
+ *
+ * With the hash router of this app:
+ *
+ * ```
+ * https://<host>/#/?celltype=npokb:916
+ * https://<host>/#/?celltype_gene=pvalb&celltype_soma=dorsal%20root%20ganglion
+ * ```
+ *
+ * The demo app reads these parameters. An app that embeds `MapContent` reads its own URL and
+ * calls the `openCellTypeExplorer` method:
+ *
+ * ```js
+ * this.$refs.map.openCellTypeExplorer({
+ *   cellTypeId: 'npokb:916',
+ *   query: 'pvalb',
+ *   filters: [{ facet: 'mouse', term: 'Species' }],
+ * });
+ * ```
+ *
+ * The cards link to the NervoSensus app (its cell type detail page, and the concordance and
+ * compare views of the card's source publication) when `options.nervoSensusUrl` is set.
  */
 export default {
   name: 'MapContent',
@@ -432,6 +467,17 @@ export default {
     },
     /**
      * @public
+     * Open the sidebar's Cell Type Explorer, e.g. from the page URL (see the
+     * "Cell Type Explorer URL" section in the docs).
+     * @arg `options.cellTypeId` the cell type to open, e.g. `npokb:916` (optional)
+     * @arg `options.query` the search text (optional)
+     * @arg `options.filters` filters (optional), each with a `facet` and a `term`: `Species`, `Soma location`, `Gene` or `Source`
+     */
+    openCellTypeExplorer: function ({ cellTypeId = '', query = '', filters = [] } = {}) {
+      return this.$refs.flow.openCellCardExplorer({ cellTypeId, query, filters });
+    },
+    /**
+     * @public
      * Function to run when the component is mounted.
      */
     flowMounted: function () {
@@ -468,6 +514,10 @@ export default {
       // Switching between the cell cards API and the demo JSON reloads the cell cards.
       this.settingsStore.updateCellCardsDataSource(dataSource);
     },
+    'options.cellCardsCompare': function (compare) {
+      // Shows or hides the Compare button on the cell cards (JSON vs API).
+      this.settingsStore.updateCellCardsCompare(compare);
+    },
   },
   beforeMount: function () {
     if (this.options) {
@@ -491,8 +541,15 @@ export default {
       this.options.cellCardsJsonApi
         ? this.settingsStore.updateCellCardsJsonApi(this.options.cellCardsJsonApi)
         : null;
+      this.options.nervoSensusUrl
+        ? this.settingsStore.updateNervoSensusUrl(this.options.nervoSensusUrl)
+        : null;
       this.options.cellCardsDataSource
         ? this.settingsStore.updateCellCardsDataSource(this.options.cellCardsDataSource)
+        : null;
+      // On by default: only an explicit value changes it.
+      this.options.cellCardsCompare !== undefined
+        ? this.settingsStore.updateCellCardsCompare(this.options.cellCardsCompare)
         : null;
       this.options.rootUrl ? this.settingsStore.updateRootUrl(this.options.rootUrl) : null;
       this.options.screenshot

@@ -44,9 +44,15 @@
               size="small"
               @change="onCellCardsDataSourceChange"
             >
-              <el-radio value="api">New API</el-radio>
-              <el-radio value="json">Demo JSON</el-radio>
+              <el-radio value="api">SCKAN data</el-radio>
+              <el-radio value="json">NervoSensus data</el-radio>
             </el-radio-group>
+          </div>
+          <div class="row radio-row">
+            <span class="radio-label">Compare cell cards:</span>
+            <el-checkbox v-model="cellCardsCompare" size="small" @change="onCellCardsCompareChange">
+              NervoSensus vs SCKAN
+            </el-checkbox>
           </div>
         </div>
         <template #reference>
@@ -85,13 +91,27 @@ import { Setting as ElIconSetting } from '@element-plus/icons-vue';
 import { ElMessage as Message } from 'element-plus';
 import 'element-plus/es/components/message/style/css';
 
-// Cell cards data source: 'api' (cell precision queries, default) or 'json' (demo JSON).
+// Cell cards data source (the values stay 'api' and 'json'):
+// - 'api':  SCKAN data, from the cell precision queries on SCKAN (default)
+// - 'json': NervoSensus data, copied from the NervoSensus app
+const CELL_CARDS_DATA_SOURCE_NAMES = { api: 'SCKAN data', json: 'NervoSensus data' };
 const CELL_CARDS_DATA_SOURCE_KEY = 'mapintegratedvuer-cell-cards-data-source';
 const getStoredCellCardsDataSource = () => {
   try {
     return localStorage.getItem(CELL_CARDS_DATA_SOURCE_KEY) === 'json' ? 'json' : 'api';
   } catch {
     return 'api';
+  }
+};
+
+// Compare cell cards: a Compare button on each card shows it from NervoSensus and SCKAN data.
+// On by default (off only when turned off here); only offered in these dev options.
+const CELL_CARDS_COMPARE_KEY = 'mapintegratedvuer-cell-cards-compare';
+const getStoredCellCardsCompare = () => {
+  try {
+    return localStorage.getItem(CELL_CARDS_COMPARE_KEY) !== 'false';
+  } catch {
+    return true;
   }
 };
 
@@ -190,6 +210,7 @@ export default {
       showIdInTooltip: true,
       openNewSpeciesInSplitView: true,
       cellCardsDataSource: getStoredCellCardsDataSource(),
+      cellCardsCompare: getStoredCellCardsCompare(),
     };
   },
   computed: {
@@ -210,12 +231,21 @@ export default {
         cellCardsApi: import.meta.env.VITE_APP_CELL_CARDS_API,
         cellCardsSourceId: import.meta.env.VITE_APP_CELL_CARDS_SOURCE_ID,
         cellCardsJsonApi: import.meta.env.VITE_APP_CELL_CARDS_JSON_API,
+        nervoSensusUrl: import.meta.env.VITE_APP_NERVOSENSUS_URL,
         cellCardsDataSource: this.cellCardsDataSource,
+        cellCardsCompare: this.cellCardsCompare,
         rootUrl: import.meta.env.VITE_ROOT_URL,
       };
     },
   },
   methods: {
+    onCellCardsCompareChange: function (compare) {
+      try {
+        localStorage.setItem(CELL_CARDS_COMPARE_KEY, String(Boolean(compare)));
+      } catch {
+        // Storage is not available; the choice applies to this session only.
+      }
+    },
     onCellCardsDataSourceChange: function (dataSource) {
       try {
         localStorage.setItem(CELL_CARDS_DATA_SOURCE_KEY, dataSource);
@@ -227,7 +257,7 @@ export default {
         dataSource === 'json'
           ? import.meta.env.VITE_APP_CELL_CARDS_JSON_API
           : import.meta.env.VITE_APP_CELL_CARDS_API;
-      const name = dataSource === 'json' ? 'Demo JSON' : 'New API';
+      const name = CELL_CARDS_DATA_SOURCE_NAMES[dataSource === 'json' ? 'json' : 'api'];
       Message({
         message: url
           ? `Cell cards now use ${name}.`
@@ -446,6 +476,7 @@ export default {
         const dataset_version = this.$route.query.dataset_version;
         const file_path = this.$route.query.file_path;
         const viewUrl = this.$route.query.viewUrl;
+        const cellTypeOptions = this.getCellTypeExplorerQuery(this.$route.query);
 
         if (window) {
           this.prefix = window.location.origin + window.location.pathname;
@@ -526,7 +557,37 @@ export default {
             this.$refs.map.setCurrentEntry(scaffoldEntry);
           }
         }
+
+        // Cell Type Explorer, with or without a map type above (the default map otherwise)
+        if (cellTypeOptions) {
+          this.$refs.map.openCellTypeExplorer(cellTypeOptions);
+        }
       });
+    },
+    /**
+     * The Cell Type Explorer URL parameters, e.g. from the NervoSensus app:
+     * celltype=npokb:916, celltype_search=pvalb, celltype_species=mouse,human,
+     * celltype_soma=dorsal root ganglion, celltype_gene=pvalb (lists are comma-separated).
+     * @returns {Object|null} the options of openCellTypeExplorer, or null when there are none
+     */
+    getCellTypeExplorerQuery: function (query) {
+      const text = (value) => String((Array.isArray(value) ? value[0] : value) || '').trim();
+      const list = (value) =>
+        text(value)
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean);
+
+      const cellTypeId = text(query.celltype);
+      const search = text(query.celltype_search);
+      const filters = [
+        ...list(query.celltype_species).map((facet) => ({ facet, term: 'Species' })),
+        ...list(query.celltype_soma).map((facet) => ({ facet, term: 'Soma location' })),
+        ...list(query.celltype_gene).map((facet) => ({ facet, term: 'Gene' })),
+      ];
+
+      if (!cellTypeId && !search && !filters.length) return null;
+      return { cellTypeId, query: search, filters };
     },
   },
   mounted: function () {
