@@ -231,6 +231,7 @@ export default {
         cellCardsApi: import.meta.env.VITE_APP_CELL_CARDS_API,
         cellCardsSourceId: import.meta.env.VITE_APP_CELL_CARDS_SOURCE_ID,
         cellCardsJsonApi: import.meta.env.VITE_APP_CELL_CARDS_JSON_API,
+        nervoSensusUrl: import.meta.env.VITE_APP_NERVOSENSUS_URL,
         cellCardsDataSource: this.cellCardsDataSource,
         cellCardsCompare: this.cellCardsCompare,
         rootUrl: import.meta.env.VITE_ROOT_URL,
@@ -475,6 +476,7 @@ export default {
         const dataset_version = this.$route.query.dataset_version;
         const file_path = this.$route.query.file_path;
         const viewUrl = this.$route.query.viewUrl;
+        const cellTypeOptions = this.getCellTypeExplorerQuery(this.$route.query);
 
         if (window) {
           this.prefix = window.location.origin + window.location.pathname;
@@ -555,7 +557,37 @@ export default {
             this.$refs.map.setCurrentEntry(scaffoldEntry);
           }
         }
+
+        // Cell Type Explorer, with or without a map type above (the default map otherwise)
+        if (cellTypeOptions) {
+          this.$refs.map.openCellTypeExplorer(cellTypeOptions);
+        }
       });
+    },
+    /**
+     * The Cell Type Explorer URL parameters, e.g. from the NervoSensus app:
+     * celltype=npokb:916, celltype_search=pvalb, celltype_species=mouse,human,
+     * celltype_soma=dorsal root ganglion, celltype_gene=pvalb (lists are comma-separated).
+     * @returns {Object|null} the options of openCellTypeExplorer, or null when there are none
+     */
+    getCellTypeExplorerQuery: function (query) {
+      const text = (value) => String((Array.isArray(value) ? value[0] : value) || '').trim();
+      const list = (value) =>
+        text(value)
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean);
+
+      const cellTypeId = text(query.celltype);
+      const search = text(query.celltype_search);
+      const filters = [
+        ...list(query.celltype_species).map((facet) => ({ facet, term: 'Species' })),
+        ...list(query.celltype_soma).map((facet) => ({ facet, term: 'Soma location' })),
+        ...list(query.celltype_gene).map((facet) => ({ facet, term: 'Gene' })),
+      ];
+
+      if (!cellTypeId && !search && !filters.length) return null;
+      return { cellTypeId, query: search, filters };
     },
   },
   mounted: function () {

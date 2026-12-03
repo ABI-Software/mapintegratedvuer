@@ -14,6 +14,8 @@ export const useSettingsStore = defineStore('settings', {
       cellCardsApi: undefined,
       cellCardsSourceId: undefined,
       cellCardsJsonApi: undefined,
+      // The NervoSensus app, for the links from the cell cards to it.
+      nervoSensusUrl: undefined,
       cellCardsDataSource: 'api',
       cellCardsCompare: true,
       mapManager: undefined,
@@ -125,6 +127,9 @@ export const useSettingsStore = defineStore('settings', {
     },
     updateCellCardsJsonApi(cellCardsJsonApi) {
       this.cellCardsJsonApi = cellCardsJsonApi;
+    },
+    updateNervoSensusUrl(nervoSensusUrl) {
+      this.nervoSensusUrl = nervoSensusUrl;
     },
     updateCellCardsDataSource(cellCardsDataSource) {
       this.cellCardsDataSource = cellCardsDataSource === 'json' ? 'json' : 'api';

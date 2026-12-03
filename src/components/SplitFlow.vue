@@ -267,8 +267,12 @@ export default {
       if (this.$refs.sideBar) {
         this.$refs.sideBar.tabClicked({ id: 4, type: 'cellCardExplorer' });
         this.$refs.sideBar.setDrawerOpen(true);
-        if (payload && (payload.filters?.length || payload.query)) {
-          this.$refs.sideBar.openCellCardExplorerSearch(payload.filters || [], payload.query || '');
+        if (payload && (payload.filters?.length || payload.query || payload.cellTypeId)) {
+          this.$refs.sideBar.openCellCardExplorerSearch(
+            payload.filters || [],
+            payload.query || '',
+            payload.cellTypeId || '',
+          );
         }
       }
     },
@@ -1587,6 +1591,7 @@ export default {
         CELL_CARDS_API: this.settingsStore.cellCardsApi,
         CELL_CARDS_SOURCE_ID: this.settingsStore.cellCardsSourceId,
         CELL_CARDS_JSON_API: this.settingsStore.cellCardsJsonApi,
+        NERVOSENSUS_URL: this.settingsStore.nervoSensusUrl,
         CELL_CARDS_DATA_SOURCE: this.settingsStore.cellCardsDataSource,
         CELL_CARDS_COMPARE: this.settingsStore.cellCardsCompare,
       };
