@@ -1027,7 +1027,7 @@ export default {
             event: 'interaction_event',
             event_name: 'portal_maps_action_filter',
             category: filterValues,
-            location: 'map_sidebar_cell_card_filter',
+            location: 'map_sidebar_cell_type_filter',
           });
         }
 
@@ -1036,7 +1036,7 @@ export default {
             event: 'interaction_event',
             event_name: 'portal_maps_action_search',
             category: searchValue,
-            location: 'map_sidebar_cell_card_search',
+            location: 'map_sidebar_cell_type_search',
           });
         }
       }
@@ -1265,7 +1265,7 @@ export default {
       // - sidebar component is loaded
       // - if sidebar state is not restored yet
       const sidebarState = state?.sidebar;
-      // Restore Cell Card Explorer
+      // Restore Cell Type Explorer
       if (sidebarState?.activeTabId === 4) {
         this.showCellCards = true;
       }
