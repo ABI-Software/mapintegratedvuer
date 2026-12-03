@@ -1588,6 +1588,7 @@ export default {
         CELL_CARDS_SOURCE_ID: this.settingsStore.cellCardsSourceId,
         CELL_CARDS_JSON_API: this.settingsStore.cellCardsJsonApi,
         CELL_CARDS_DATA_SOURCE: this.settingsStore.cellCardsDataSource,
+        CELL_CARDS_COMPARE: this.settingsStore.cellCardsCompare,
       };
     },
     entries: function () {

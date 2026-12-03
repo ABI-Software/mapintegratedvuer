@@ -468,6 +468,10 @@ export default {
       // Switching between the cell cards API and the demo JSON reloads the cell cards.
       this.settingsStore.updateCellCardsDataSource(dataSource);
     },
+    'options.cellCardsCompare': function (compare) {
+      // Shows or hides the Compare button on the cell cards (JSON vs API).
+      this.settingsStore.updateCellCardsCompare(compare);
+    },
   },
   beforeMount: function () {
     if (this.options) {
@@ -494,6 +498,7 @@ export default {
       this.options.cellCardsDataSource
         ? this.settingsStore.updateCellCardsDataSource(this.options.cellCardsDataSource)
         : null;
+      this.settingsStore.updateCellCardsCompare(this.options.cellCardsCompare);
       this.options.rootUrl ? this.settingsStore.updateRootUrl(this.options.rootUrl) : null;
       this.options.screenshot
         ? this.settingsStore.updateScreenshotOptions(this.options.screenshot)

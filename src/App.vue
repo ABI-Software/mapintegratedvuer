@@ -48,6 +48,12 @@
               <el-radio value="json">Demo JSON</el-radio>
             </el-radio-group>
           </div>
+          <div class="row radio-row">
+            <span class="radio-label">Compare cell cards:</span>
+            <el-checkbox v-model="cellCardsCompare" size="small" @change="onCellCardsCompareChange">
+              JSON vs API
+            </el-checkbox>
+          </div>
         </div>
         <template #reference>
           <el-button class="options-button" :icon="ElIconSetting">Options</el-button>
@@ -92,6 +98,17 @@ const getStoredCellCardsDataSource = () => {
     return localStorage.getItem(CELL_CARDS_DATA_SOURCE_KEY) === 'json' ? 'json' : 'api';
   } catch {
     return 'api';
+  }
+};
+
+// Compare cell cards: a Compare button on each card shows it from the JSON and the API.
+// Off by default; only offered in these dev options.
+const CELL_CARDS_COMPARE_KEY = 'mapintegratedvuer-cell-cards-compare';
+const getStoredCellCardsCompare = () => {
+  try {
+    return localStorage.getItem(CELL_CARDS_COMPARE_KEY) === 'true';
+  } catch {
+    return false;
   }
 };
 
@@ -190,6 +207,7 @@ export default {
       showIdInTooltip: true,
       openNewSpeciesInSplitView: true,
       cellCardsDataSource: getStoredCellCardsDataSource(),
+      cellCardsCompare: getStoredCellCardsCompare(),
     };
   },
   computed: {
@@ -211,11 +229,19 @@ export default {
         cellCardsSourceId: import.meta.env.VITE_APP_CELL_CARDS_SOURCE_ID,
         cellCardsJsonApi: import.meta.env.VITE_APP_CELL_CARDS_JSON_API,
         cellCardsDataSource: this.cellCardsDataSource,
+        cellCardsCompare: this.cellCardsCompare,
         rootUrl: import.meta.env.VITE_ROOT_URL,
       };
     },
   },
   methods: {
+    onCellCardsCompareChange: function (compare) {
+      try {
+        localStorage.setItem(CELL_CARDS_COMPARE_KEY, String(Boolean(compare)));
+      } catch {
+        // Storage is not available; the choice applies to this session only.
+      }
+    },
     onCellCardsDataSourceChange: function (dataSource) {
       try {
         localStorage.setItem(CELL_CARDS_DATA_SOURCE_KEY, dataSource);
