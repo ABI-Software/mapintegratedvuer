@@ -44,14 +44,14 @@
               size="small"
               @change="onCellCardsDataSourceChange"
             >
-              <el-radio value="api">New API</el-radio>
-              <el-radio value="json">Demo JSON</el-radio>
+              <el-radio value="api">SCKAN data</el-radio>
+              <el-radio value="json">NervoSensus data</el-radio>
             </el-radio-group>
           </div>
           <div class="row radio-row">
             <span class="radio-label">Compare cell cards:</span>
             <el-checkbox v-model="cellCardsCompare" size="small" @change="onCellCardsCompareChange">
-              JSON vs API
+              NervoSensus vs SCKAN
             </el-checkbox>
           </div>
         </div>
@@ -91,7 +91,10 @@ import { Setting as ElIconSetting } from '@element-plus/icons-vue';
 import { ElMessage as Message } from 'element-plus';
 import 'element-plus/es/components/message/style/css';
 
-// Cell cards data source: 'api' (cell precision queries, default) or 'json' (demo JSON).
+// Cell cards data source (the values stay 'api' and 'json'):
+// - 'api':  SCKAN data, from the cell precision queries on SCKAN (default)
+// - 'json': NervoSensus data, copied from the NervoSensus app
+const CELL_CARDS_DATA_SOURCE_NAMES = { api: 'SCKAN data', json: 'NervoSensus data' };
 const CELL_CARDS_DATA_SOURCE_KEY = 'mapintegratedvuer-cell-cards-data-source';
 const getStoredCellCardsDataSource = () => {
   try {
@@ -101,14 +104,14 @@ const getStoredCellCardsDataSource = () => {
   }
 };
 
-// Compare cell cards: a Compare button on each card shows it from the JSON and the API.
-// Off by default; only offered in these dev options.
+// Compare cell cards: a Compare button on each card shows it from NervoSensus and SCKAN data.
+// On by default (off only when turned off here); only offered in these dev options.
 const CELL_CARDS_COMPARE_KEY = 'mapintegratedvuer-cell-cards-compare';
 const getStoredCellCardsCompare = () => {
   try {
-    return localStorage.getItem(CELL_CARDS_COMPARE_KEY) === 'true';
+    return localStorage.getItem(CELL_CARDS_COMPARE_KEY) !== 'false';
   } catch {
-    return false;
+    return true;
   }
 };
 
@@ -253,7 +256,7 @@ export default {
         dataSource === 'json'
           ? import.meta.env.VITE_APP_CELL_CARDS_JSON_API
           : import.meta.env.VITE_APP_CELL_CARDS_API;
-      const name = dataSource === 'json' ? 'Demo JSON' : 'New API';
+      const name = CELL_CARDS_DATA_SOURCE_NAMES[dataSource === 'json' ? 'json' : 'api'];
       Message({
         message: url
           ? `Cell cards now use ${name}.`

@@ -15,7 +15,7 @@ export const useSettingsStore = defineStore('settings', {
       cellCardsSourceId: undefined,
       cellCardsJsonApi: undefined,
       cellCardsDataSource: 'api',
-      cellCardsCompare: false,
+      cellCardsCompare: true,
       mapManager: undefined,
       rootUrl: undefined,
       facets: { species: [], gender: [], organ: [] },

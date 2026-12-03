@@ -498,7 +498,10 @@ export default {
       this.options.cellCardsDataSource
         ? this.settingsStore.updateCellCardsDataSource(this.options.cellCardsDataSource)
         : null;
-      this.settingsStore.updateCellCardsCompare(this.options.cellCardsCompare);
+      // On by default: only an explicit value changes it.
+      this.options.cellCardsCompare !== undefined
+        ? this.settingsStore.updateCellCardsCompare(this.options.cellCardsCompare)
+        : null;
       this.options.rootUrl ? this.settingsStore.updateRootUrl(this.options.rootUrl) : null;
       this.options.screenshot
         ? this.settingsStore.updateScreenshotOptions(this.options.screenshot)
