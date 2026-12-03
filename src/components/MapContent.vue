@@ -84,8 +84,8 @@ import RetrieveContextCardMixin from '../mixins/RetrieveContextCardMixin.js';
  * });
  * ```
  *
- * The cards link to the NervoSensus app (its cell type detail page, and the concordance of the
- * card's source publication) when `options.nervoSensusUrl` is set.
+ * The cards link to the NervoSensus app (its cell type detail page, and the concordance and
+ * compare views of the card's source publication) when `options.nervoSensusUrl` is set.
  */
 export default {
   name: 'MapContent',
