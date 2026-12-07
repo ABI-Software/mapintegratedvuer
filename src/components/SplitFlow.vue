@@ -11,6 +11,7 @@
         @onFullscreen="onFullscreen"
         @local-search="onDisplaySearch"
         @fetch-suggestions="fetchSuggestions"
+        @open-cell-card-explorer="openCellCardExplorerFromToolbar"
         :helpModeProvider="getHelpModeOptions"
         :captureScreenshot="captureScreenshot"
         :getScreenshotTarget="getScreenshotElement"
@@ -35,6 +36,7 @@
           :filterOptions="filterOptions"
           :showVisibilityFilter="showVisibilityFilter"
           :showLongLabel="true"
+          :showCellCards="showCellCards"
           @tabClicked="onSidebarTabClicked"
           @tabClosed="onSidebarTabClosed"
           @actionClick="actionClick"
@@ -56,6 +58,8 @@
           @show-connectivity-graph="onShowConnectivityGraph"
           @filter-visibility="onFilterVisibility"
           @connectivity-item-close="onConnectivityItemClose"
+          @soma-location-hovered="showSomaLocation"
+          @soma-locations-ready="onSomaLocationsReady"
           @trackEvent="trackEvent"
         />
         <SplitDialog
@@ -63,6 +67,7 @@
           ref="splitdialog"
           @resource-selected="resourceSelected"
           @species-changed="speciesChanged"
+          @update-active-species="updateActiveSpeciesForEntries"
         />
       </div>
     </el-main>
@@ -212,6 +217,8 @@ export default {
       filterVisibility: true,
       filterOptions: [],
       annotationHighlight: [],
+      showCellCards: false,
+      cellCardSomaLocations: [],
       helpTourOpen: false,
       helpTourSteps: [],
       helpHoverOpen: false,
@@ -251,6 +258,33 @@ export default {
     },
   },
   methods: {
+    openCellCardExplorerFromToolbar: function () {
+      this.openCellCardExplorer();
+    },
+    /**
+     * Open the Cell Type Explorer from a link (e.g. the page URL) in the Cell Type viewing
+     * mode, as choosing that mode does. The sidebar stays open on it while the map loads.
+     */
+    openCellTypeExplorerFromLink: function (payload = {}) {
+      this._cellTypeExplorerFromLink = true;
+      this.$refs.dialogToolbar?.setViewingMode('Cell Type', { openCellCardExplorer: false });
+      this.openCellCardExplorer(payload);
+    },
+    openCellCardExplorer: function (payload = {}) {
+      this.showCellCards = true;
+
+      if (this.$refs.sideBar) {
+        this.$refs.sideBar.tabClicked({ id: 4, type: 'cellCardExplorer' });
+        this.$refs.sideBar.setDrawerOpen(true);
+        if (payload && (payload.filters?.length || payload.query || payload.cellTypeId)) {
+          this.$refs.sideBar.openCellCardExplorerSearch(
+            payload.filters || [],
+            payload.query || '',
+            payload.cellTypeId || '',
+          );
+        }
+      }
+    },
     /**
      * Collect the help steps of the toolbar and all the visible panels, from the elements
      * with `v-help-mode`. Panel steps have `panel` set to the index of their panel in view order.
@@ -491,6 +525,8 @@ export default {
             });
             this.filterTriggered = true;
           }
+        } else if (action.type === 'OpenCellCardExplorer') {
+          this.openCellCardExplorer(action);
         } else if (action.type == 'URL') {
           window.open(action.resource, '_blank');
         } else if (action.type == 'Facet') {
@@ -816,6 +852,28 @@ export default {
     onConnectivityHovered: function (data) {
       EventBus.emit('connectivity-hovered', data);
     },
+    // `curie` (UBERON id) is sent by cell card locations, so the map can find the feature by id.
+    showSomaLocation: function (name, curie) {
+      EventBus.emit('soma-location-hovered', curie ? { name, curie } : name);
+    },
+    onSomaLocationsReady: function (somaLocations) {
+      const normalizedSomaLocations = (Array.isArray(somaLocations) ? somaLocations : [])
+        .map((item) => {
+          return {
+            label: String(item?.label || '').trim(),
+            curie: String(item?.curie || '').trim(),
+            count: Number(item?.count || 0),
+          };
+        })
+        .filter((item) => item.label);
+
+      this.cellCardSomaLocations = [
+        ...new Map(
+          normalizedSomaLocations.map((item) => [item.label.toLowerCase(), item]),
+        ).values(),
+      ];
+      this.updateSomaLocationMarkers(this.cellCardSomaLocations);
+    },
     onConnectivitySourceChange: function (data) {
       this.connectivityExplorerClicked.push(true);
       EventBus.emit('connectivity-source-change', data);
@@ -970,7 +1028,35 @@ export default {
             });
           }
         }
+      } else if (data.tabType === 'cellType') {
+        const filterValues = data.filter
+          .filter((f) => f.facet && f.facet.toLowerCase() !== 'show all')
+          .map((f) => f.tagLabel)
+          .join(', ');
+        const searchValue = data.query;
+
+        if (filterValues) {
+          Tagging.sendEvent({
+            event: 'interaction_event',
+            event_name: 'portal_maps_action_filter',
+            category: filterValues,
+            location: 'map_sidebar_cell_type_filter',
+          });
+        }
+
+        if (searchValue) {
+          Tagging.sendEvent({
+            event: 'interaction_event',
+            event_name: 'portal_maps_action_search',
+            category: searchValue,
+            location: 'map_sidebar_cell_type_search',
+          });
+        }
       }
+    },
+    updateSomaLocationMarkers: function (data) {
+      this.settingsStore.updateCellCardSomaLocations(data);
+      EventBus.emit('markerUpdate');
     },
     updateMarkers: function (data) {
       this.settingsStore.updateMarkers(data);
@@ -1192,6 +1278,10 @@ export default {
       // - sidebar component is loaded
       // - if sidebar state is not restored yet
       const sidebarState = state?.sidebar;
+      // Restore Cell Type Explorer
+      if (sidebarState?.activeTabId === 4) {
+        this.showCellCards = true;
+      }
       if (
         !this.sidebarStateRestored &&
         sidebarState &&
@@ -1282,6 +1372,11 @@ export default {
           EventBus.emit('species-layout-connectivity-update');
           this.$refs.sideBar.close();
         });
+      }
+    },
+    updateActiveSpeciesForEntries: function (activeSpecies) {
+      if (this.$refs.sideBar) {
+        this.$refs.sideBar.updateActiveSpeciesForEntries(activeSpecies);
       }
     },
     contextUpdate: function (payload) {
@@ -1399,7 +1494,10 @@ export default {
         this.createData = {};
 
         if (this.$refs.sideBar) {
-          if (interactiveMode === 'dataset') {
+          if (viewingMode === 'Cell Type' && this.showCellCards) {
+            // Stay on the Cell Type Explorer, e.g. when the map loads after a link opened it.
+            this.$refs.sideBar.tabClicked({ id: 4, type: 'cellCardExplorer' });
+          } else if (interactiveMode === 'dataset') {
             this.$refs.sideBar.tabClicked({ id: 1, type: 'datasetExplorer' });
           } else if (interactiveMode === 'connectivity') {
             this.$refs.sideBar.tabClicked({ id: 2, type: 'connectivityExplorer' });
@@ -1478,7 +1576,8 @@ export default {
     });
     this.$nextTick(() => {
       if (this.search === '' && this._facets.length === 0) {
-        if (this.$refs.sideBar) {
+        // Keep the sidebar open when a link has opened the Cell Type Explorer.
+        if (this.$refs.sideBar && !this._cellTypeExplorerFromLink) {
           this.$refs.sideBar.close();
         }
         this._startUpTimer = setTimeout(() => {
@@ -1502,6 +1601,12 @@ export default {
         PENNSIEVE_API_LOCATION: this.settingsStore.pennsieveApi,
         ROOT_URL: this.settingsStore.rootUrl,
         FLATMAPAPI_LOCATION: this.settingsStore.flatmapAPI,
+        CELL_CARDS_API: this.settingsStore.cellCardsApi,
+        CELL_CARDS_SOURCE_ID: this.settingsStore.cellCardsSourceId,
+        CELL_CARDS_JSON_API: this.settingsStore.cellCardsJsonApi,
+        NERVOSENSUS_URL: this.settingsStore.nervoSensusUrl,
+        CELL_CARDS_DATA_SOURCE: this.settingsStore.cellCardsDataSource,
+        CELL_CARDS_COMPARE: this.settingsStore.cellCardsCompare,
       };
     },
     entries: function () {

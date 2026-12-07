@@ -59,6 +59,9 @@
             <el-icon class="el-icon--left" v-if="globalSettings.viewingMode === 'Annotation'">
               <el-icon-edit-pen />
             </el-icon>
+            <el-icon class="el-icon--left" v-if="globalSettings.viewingMode === 'Cell Type'">
+              <el-icon-cpu />
+            </el-icon>
             {{ globalSettings.viewingMode }}
             <template v-if="globalSettings.viewingMode === 'Neuron Connection'">
               &nbsp;
@@ -88,6 +91,9 @@
                   </el-icon>
                   <el-icon class="el-icon--left" v-if="key === 'Annotation'">
                     <el-icon-edit-pen />
+                  </el-icon>
+                  <el-icon class="el-icon--left" v-if="key === 'Cell Type'">
+                    <el-icon-cpu />
                   </el-icon>
                   {{ key }}
                 </h5>
@@ -713,6 +719,7 @@ export default {
         'Neuron Connection':
           'Discover neuron connections by selecting a feature and viewing its associated network connections',
         Annotation: 'Draw on the map, or select a feature to view and edit its annotations',
+        'Cell Type': 'Explore cell cards for different cell types and their associated data',
       },
       mapLoaded: false,
     };
@@ -729,20 +736,40 @@ export default {
 
       // prevent clicking inner checkbox
       if (!target.closest('.el-checkbox')) {
-        this.globalSettings.viewingMode = value;
-
-        if (value === 'Exploration') {
-          this.globalSettings.displayMarkers = true;
-          this.globalSettings.interactiveMode = 'dataset';
-        } else if (value === 'Annotation') {
-          this.globalSettings.displayMarkers = false;
-          this.globalSettings.interactiveMode = 'dataset';
-        } else {
-          this.globalSettings.displayMarkers = false;
-          this.globalSettings.interactiveMode = 'connectivity';
+        this.setViewingMode(value);
+        // Close the list to show the chosen mode (e.g. the Cell Type Explorer), unless the
+        // help is showing it.
+        if (!this.viewingModeHelpOpen) {
+          this.$refs.viewingModeDropdown?.handleClose();
         }
+      }
+    },
+    /**
+     * Change the viewing mode, as choosing it in the menu does.
+     * `openCellCardExplorer: false` leaves opening the Cell Type Explorer to the caller
+     * (e.g. a link that opens it on a cell type).
+     */
+    setViewingMode: function (value, { openCellCardExplorer = true } = {}) {
+      this.globalSettings.viewingMode = value;
 
-        this.updateGlobalSettings('viewingMode');
+      if (value === 'Exploration') {
+        this.globalSettings.displayMarkers = true;
+        this.globalSettings.interactiveMode = 'dataset';
+      } else if (value === 'Annotation') {
+        this.globalSettings.displayMarkers = false;
+        this.globalSettings.interactiveMode = 'dataset';
+      } else if (value === 'Cell Type') {
+        this.globalSettings.displayMarkers = true;
+        this.globalSettings.interactiveMode = 'connectivity';
+      } else {
+        this.globalSettings.displayMarkers = false;
+        this.globalSettings.interactiveMode = 'connectivity';
+      }
+
+      this.updateGlobalSettings('viewingMode');
+
+      if (value === 'Cell Type' && openCellCardExplorer) {
+        this.$emit('open-cell-card-explorer');
       }
     },
     updateGlobalSettings: function (changedKey) {
@@ -750,7 +777,10 @@ export default {
       this.settingsStore.updateGlobalSettings(this.globalSettings);
 
       // display marker update
-      if (updatedSettings.includes('displayMarkers')) {
+      if (
+        updatedSettings.includes('displayMarkers') ||
+        updatedSettings.includes('interactiveMode')
+      ) {
         EventBus.emit('markerUpdate');
       }
       if (updatedSettings.includes('interactiveMode')) {
