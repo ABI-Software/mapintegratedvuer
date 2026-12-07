@@ -737,6 +737,11 @@ export default {
       // prevent clicking inner checkbox
       if (!target.closest('.el-checkbox')) {
         this.setViewingMode(value);
+        // Close the list to show the chosen mode (e.g. the Cell Type Explorer), unless the
+        // help is showing it.
+        if (!this.viewingModeHelpOpen) {
+          this.$refs.viewingModeDropdown?.handleClose();
+        }
       }
     },
     /**
