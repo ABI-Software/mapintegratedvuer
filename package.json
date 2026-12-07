@@ -59,8 +59,8 @@
   ],
   "dependencies": {
     "@abi-software/flatmapvuer": "^1.22.1-demo.0",
-    "@abi-software/map-side-bar": "^2.21.1-demo.1",
-    "@abi-software/map-utilities": "^1.15.1-demo.0",
+    "@abi-software/map-side-bar": "^2.21.1-demo.2",
+    "@abi-software/map-utilities": "^1.15.1-demo.1",
     "@abi-software/plotvuer": "1.4.0",
     "@abi-software/scaffoldvuer": "2.2.0",
     "@abi-software/simulationvuer": "4.4.0",
