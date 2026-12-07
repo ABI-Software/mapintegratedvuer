@@ -261,6 +261,15 @@ export default {
     openCellCardExplorerFromToolbar: function () {
       this.openCellCardExplorer();
     },
+    /**
+     * Open the Cell Type Explorer from a link (e.g. the page URL) in the Cell Type viewing
+     * mode, as choosing that mode does. The sidebar stays open on it while the map loads.
+     */
+    openCellTypeExplorerFromLink: function (payload = {}) {
+      this._cellTypeExplorerFromLink = true;
+      this.$refs.dialogToolbar?.setViewingMode('Cell Type', { openCellCardExplorer: false });
+      this.openCellCardExplorer(payload);
+    },
     openCellCardExplorer: function (payload = {}) {
       this.showCellCards = true;
 
@@ -1485,7 +1494,10 @@ export default {
         this.createData = {};
 
         if (this.$refs.sideBar) {
-          if (interactiveMode === 'dataset') {
+          if (viewingMode === 'Cell Type' && this.showCellCards) {
+            // Stay on the Cell Type Explorer, e.g. when the map loads after a link opened it.
+            this.$refs.sideBar.tabClicked({ id: 4, type: 'cellCardExplorer' });
+          } else if (interactiveMode === 'dataset') {
             this.$refs.sideBar.tabClicked({ id: 1, type: 'datasetExplorer' });
           } else if (interactiveMode === 'connectivity') {
             this.$refs.sideBar.tabClicked({ id: 2, type: 'connectivityExplorer' });
@@ -1564,7 +1576,8 @@ export default {
     });
     this.$nextTick(() => {
       if (this.search === '' && this._facets.length === 0) {
-        if (this.$refs.sideBar) {
+        // Keep the sidebar open when a link has opened the Cell Type Explorer.
+        if (this.$refs.sideBar && !this._cellTypeExplorerFromLink) {
           this.$refs.sideBar.close();
         }
         this._startUpTimer = setTimeout(() => {

@@ -1,0 +1,1733 @@
+{
+  "version": "2026-12-03",
+  "description": "Data exported from NervoSensus app. The updated date is in version number.",
+  "DATA_VERSION": {
+    "version": "0.1.0-beta",
+    "date": "2026-10-02",
+    "cellCount": 153,
+    "neuronCount": 143,
+    "nonNeuronCount": 10,
+    "sourceCount": 6,
+    "sourceFile": "forNervoSensus2extended.xlsx",
+    "sourceMaxRow": 3612
+  },
+  "DEFAULT_FAMILIES": [
+    {
+      "id": "npokb:915",
+      "name": "DRG Pvalb neuron",
+      "children": [
+        {
+          "id": "npokb:916",
+          "label": "DRG Pvalb mouse neuron"
+        },
+        {
+          "id": "npokb:917",
+          "label": "DRG Pvalb human neuron"
+        },
+        {
+          "id": "npokb:918",
+          "label": "DRG Pvalb macaque neuron"
+        },
+        {
+          "id": "npokb:919",
+          "label": "DRG Pvalb guinea pig neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:920",
+      "name": "DRG TG Ntrk3^high+S100a16 neuron",
+      "children": [
+        {
+          "id": "npokb:921",
+          "label": "DRG TG Ntrk3^high+S100a16 mouse neuron"
+        },
+        {
+          "id": "npokb:922",
+          "label": "DRG TG Ntrk3^high+S100a16 human neuron"
+        },
+        {
+          "id": "npokb:923",
+          "label": "DRG TG Ntrk3^high+S100a16 macaque neuron"
+        },
+        {
+          "id": "npokb:924",
+          "label": "DRG TG Ntrk3^high+S100a16 guinea pig neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:925",
+      "name": "DRG TG Ntrk3^high+Ntrk2 neuron",
+      "children": [
+        {
+          "id": "npokb:926",
+          "label": "DRG TG Ntrk3^high+Ntrk2 mouse neuron"
+        },
+        {
+          "id": "npokb:927",
+          "label": "DRG TG Ntrk3^high+Ntrk2 human neuron"
+        },
+        {
+          "id": "npokb:928",
+          "label": "DRG TG Ntrk3^high+Ntrk2 macaque neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:929",
+      "name": "DRG TG Ntrk3^low+Ntrk2 neuron",
+      "children": [
+        {
+          "id": "npokb:930",
+          "label": "DRG TG Ntrk3^low+Ntrk2 mouse neuron"
+        },
+        {
+          "id": "npokb:931",
+          "label": "DRG TG Ntrk3^low+Ntrk2 human neuron"
+        },
+        {
+          "id": "npokb:932",
+          "label": "DRG TG Ntrk3^low+Ntrk2 macaque neuron"
+        },
+        {
+          "id": "npokb:933",
+          "label": "DRG TG Ntrk3^low+Ntrk2 guinea pig neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:934",
+      "name": "DRG TG Calca+Smr2 neuron",
+      "children": [
+        {
+          "id": "npokb:935",
+          "label": "DRG TG Calca+Smr2 mouse neuron"
+        },
+        {
+          "id": "npokb:936",
+          "label": "DRG TG Calca+Smr2 human neuron"
+        },
+        {
+          "id": "npokb:937",
+          "label": "DRG TG Calca+Smr2 macaque neuron"
+        },
+        {
+          "id": "npokb:938",
+          "label": "DRG TG Calca+Smr2 guinea pig neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:939",
+      "name": "DRG TG Calca+Bmpr1b neuron",
+      "children": [
+        {
+          "id": "npokb:940",
+          "label": "DRG TG Calca+Bmpr1b mouse neuron"
+        },
+        {
+          "id": "npokb:941",
+          "label": "DRG TG Calca+Bmpr1b human neuron"
+        },
+        {
+          "id": "npokb:942",
+          "label": "DRG TG Calca+Bmpr1b macaque neuron"
+        },
+        {
+          "id": "npokb:943",
+          "label": "DRG TG Calca+Bmpr1b guinea pig neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:944",
+      "name": "DRG TG Th neuron",
+      "children": [
+        {
+          "id": "npokb:945",
+          "label": "DRG TG Th mouse neuron"
+        },
+        {
+          "id": "npokb:946",
+          "label": "DRG TG Th human neuron"
+        },
+        {
+          "id": "npokb:947",
+          "label": "DRG TG Th macaque neuron"
+        },
+        {
+          "id": "npokb:948",
+          "label": "DRG TG Th guinea pig neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:949",
+      "name": "DRG TG Mrgprd neuron",
+      "children": [
+        {
+          "id": "npokb:950",
+          "label": "DRG TG Mrgprd mouse neuron"
+        },
+        {
+          "id": "npokb:951",
+          "label": "DRG TG Mrgprd human neuron"
+        },
+        {
+          "id": "npokb:952",
+          "label": "DRG TG Mrgprd macaque neuron"
+        },
+        {
+          "id": "npokb:953",
+          "label": "DRG TG Mrgprd guinea pig neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:954",
+      "name": "DRG TG Mrgpra3+Trpv1 neuron",
+      "children": [
+        {
+          "id": "npokb:955",
+          "label": "DRG TG Mrgpra3+Trpv1 mouse neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:956",
+      "name": "DRG TG Mrgpra3+Mrgprb4 neuron",
+      "children": [
+        {
+          "id": "npokb:957",
+          "label": "DRG TG Mrgpra3+Mrgprb4 mouse neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:958",
+      "name": "DRG TG Calca+Sstr2 neuron",
+      "children": [
+        {
+          "id": "npokb:959",
+          "label": "DRG TG Calca+Sstr2 mouse neuron"
+        },
+        {
+          "id": "npokb:960",
+          "label": "DRG TG Calca+Sstr2 human neuron"
+        },
+        {
+          "id": "npokb:961",
+          "label": "DRG TG Calca+Sstr2 macaque neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:962",
+      "name": "DRG TG Calca+Oprk1 neuron",
+      "children": [
+        {
+          "id": "npokb:963",
+          "label": "DRG TG Calca+Oprk1 mouse neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:964",
+      "name": "DRG TG Calca+Adra2a neuron",
+      "children": [
+        {
+          "id": "npokb:965",
+          "label": "DRG TG Calca+Adra2a mouse neuron"
+        },
+        {
+          "id": "npokb:966",
+          "label": "DRG TG Calca+Adra2a human neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:967",
+      "name": "DRG Calca+Dcn neuron",
+      "children": [
+        {
+          "id": "npokb:968",
+          "label": "DRG Calca+Dcn mouse neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:969",
+      "name": "DRG Rxfp1 neuron",
+      "children": [
+        {
+          "id": "npokb:970",
+          "label": "DRG Rxfp1 mouse neuron"
+        },
+        {
+          "id": "npokb:971",
+          "label": "DRG Rxfp1 macaque neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:972",
+      "name": "DRG TG Trpm8 neuron",
+      "children": [
+        {
+          "id": "npokb:973",
+          "label": "DRG TG Trpm8 mouse neuron"
+        },
+        {
+          "id": "npokb:974",
+          "label": "DRG TG Trpm8 human neuron"
+        },
+        {
+          "id": "npokb:975",
+          "label": "DRG TG Trpm8 macaque neuron"
+        },
+        {
+          "id": "npokb:976",
+          "label": "DRG TG Trpm8 guinea pig neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:977",
+      "name": "DRG TG Sst neuron",
+      "children": [
+        {
+          "id": "npokb:978",
+          "label": "DRG TG Sst mouse neuron"
+        },
+        {
+          "id": "npokb:979",
+          "label": "DRG Sst human neuron"
+        },
+        {
+          "id": "npokb:980",
+          "label": "Sst macaque neuron"
+        },
+        {
+          "id": "npokb:981",
+          "label": "DRG TG Sst guinea pig neuron"
+        }
+      ]
+    },
+    {
+      "id": "npokb:982",
+      "name": "DRG TG Atf3 neuron",
+      "children": [
+        {
+          "id": "npokb:983",
+          "label": "DRG TG Atf3 mouse neuron"
+        },
+        {
+          "id": "npokb:984",
+          "label": "DRG TG Atf3 human neuron"
+        },
+        {
+          "id": "npokb:985",
+          "label": "DRG TG ATF3 macaque neuron"
+        },
+        {
+          "id": "npokb:986",
+          "label": "DRG TG Atf3 guinea pig neuron"
+        }
+      ]
+    }
+  ],
+  "DEFAULT_CELL_TYPES": [
+    {
+      "id": "npokb:916",
+      "entity": "DRG Pvalb mouse (Bhuiyan2024)",
+      "preferredLabel": "DRG Pvalb mouse neuron",
+      "baseClass": "neuron",
+      "species": "mouse",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "dorsal root ganglion",
+      "somaLocations": [
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "Pvalb",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/19293",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Pvalb",
+      "fiberTypeString": "type A nerve fiber",
+      "fiberTypeStringAbbrev": "type A nerve fiber",
+      "physiologyString": "",
+      "physiologyStringAbbrev": "",
+      "thresholdString": "",
+      "adaptationString": "",
+      "functionalString": "",
+      "creLine": "Pvalb-Cre",
+      "color": "#667eea",
+      "masterLabel": "DRG Pvalb neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:917",
+          "label": "DRG Pvalb human neuron",
+          "species": "human"
+        },
+        {
+          "id": "npokb:918",
+          "label": "DRG Pvalb macaque neuron",
+          "species": "macaque"
+        },
+        {
+          "id": "npokb:919",
+          "label": "DRG Pvalb guinea pig neuron",
+          "species": "guinea pig"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG Pvalb (Bhuiyan2024)",
+          "iri": "npokb:915",
+          "id": "npokb:915"
+        }
+      ],
+      "geneBaseNames": [
+        "pvalb"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Pvalb",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": false,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": false,
+        "fiber_a_beta": false,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": true,
+        "species_human": false,
+        "species_macaque": false,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": false
+      },
+      "fiberTypeMethods": [
+        "SomaSize"
+      ]
+    },
+    {
+      "id": "npokb:917",
+      "entity": "DRG Pvalb human (Bhuiyan2024)",
+      "preferredLabel": "DRG Pvalb human neuron",
+      "baseClass": "neuron",
+      "species": "human",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "dorsal root ganglion",
+      "somaLocations": [
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "Pvalb",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/5816",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Pvalb",
+      "fiberTypeString": "type A nerve fiber",
+      "fiberTypeStringAbbrev": "type A nerve fiber",
+      "physiologyString": "",
+      "physiologyStringAbbrev": "",
+      "thresholdString": "",
+      "adaptationString": "",
+      "functionalString": "",
+      "creLine": "",
+      "color": "#667eea",
+      "masterLabel": "DRG Pvalb neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:916",
+          "label": "DRG Pvalb mouse neuron",
+          "species": "mouse"
+        },
+        {
+          "id": "npokb:918",
+          "label": "DRG Pvalb macaque neuron",
+          "species": "macaque"
+        },
+        {
+          "id": "npokb:919",
+          "label": "DRG Pvalb guinea pig neuron",
+          "species": "guinea pig"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG Pvalb (Bhuiyan2024)",
+          "iri": "npokb:915",
+          "id": "npokb:915"
+        }
+      ],
+      "geneBaseNames": [
+        "pvalb"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Pvalb",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": false,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": false,
+        "fiber_a_beta": false,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": false,
+        "species_human": true,
+        "species_macaque": false,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": false
+      }
+    },
+    {
+      "id": "npokb:918",
+      "entity": "DRG Pvalb macaque (Bhuiyan2024)",
+      "preferredLabel": "DRG Pvalb macaque neuron",
+      "baseClass": "neuron",
+      "species": "macaque",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "dorsal root ganglion",
+      "somaLocations": [
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "Pvalb",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/697272",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Pvalb",
+      "fiberTypeString": "type A nerve fiber",
+      "fiberTypeStringAbbrev": "type A nerve fiber",
+      "physiologyString": "",
+      "physiologyStringAbbrev": "",
+      "thresholdString": "",
+      "adaptationString": "",
+      "functionalString": "",
+      "creLine": "",
+      "color": "#667eea",
+      "masterLabel": "DRG Pvalb neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:916",
+          "label": "DRG Pvalb mouse neuron",
+          "species": "mouse"
+        },
+        {
+          "id": "npokb:917",
+          "label": "DRG Pvalb human neuron",
+          "species": "human"
+        },
+        {
+          "id": "npokb:919",
+          "label": "DRG Pvalb guinea pig neuron",
+          "species": "guinea pig"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG Pvalb (Bhuiyan2024)",
+          "iri": "npokb:915",
+          "id": "npokb:915"
+        }
+      ],
+      "geneBaseNames": [
+        "pvalb"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Pvalb",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": false,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": false,
+        "fiber_a_beta": false,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": false,
+        "species_human": false,
+        "species_macaque": true,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": false
+      }
+    },
+    {
+      "id": "npokb:919",
+      "entity": "DRG Pvalb guinea pig (Bhuiyan2024)",
+      "preferredLabel": "DRG Pvalb guinea pig neuron",
+      "baseClass": "neuron",
+      "species": "guinea pig",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "dorsal root ganglion",
+      "somaLocations": [
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "Pvalb",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/100135608",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Pvalb",
+      "fiberTypeString": "type A nerve fiber",
+      "fiberTypeStringAbbrev": "type A nerve fiber",
+      "physiologyString": "",
+      "physiologyStringAbbrev": "",
+      "thresholdString": "",
+      "adaptationString": "",
+      "functionalString": "",
+      "creLine": "",
+      "color": "#667eea",
+      "masterLabel": "DRG Pvalb neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:916",
+          "label": "DRG Pvalb mouse neuron",
+          "species": "mouse"
+        },
+        {
+          "id": "npokb:917",
+          "label": "DRG Pvalb human neuron",
+          "species": "human"
+        },
+        {
+          "id": "npokb:918",
+          "label": "DRG Pvalb macaque neuron",
+          "species": "macaque"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG Pvalb (Bhuiyan2024)",
+          "iri": "npokb:915",
+          "id": "npokb:915"
+        }
+      ],
+      "geneBaseNames": [
+        "pvalb"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Pvalb",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": false,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": false,
+        "fiber_a_beta": false,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": false,
+        "species_human": false,
+        "species_macaque": false,
+        "species_guinea_pig": true,
+        "soma_drg": true,
+        "soma_tg": false
+      }
+    },
+    {
+      "id": "npokb:921",
+      "entity": "DRG TG Ntrk3^high+S100a16 mouse (Bhuiyan2024)",
+      "preferredLabel": "DRG TG Ntrk3^high+S100a16 mouse neuron",
+      "baseClass": "neuron",
+      "species": "mouse",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "trigeminal ganglion",
+      "somaLocations": [
+        "trigeminal ganglion",
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "Ntrk3",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/18213",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq",
+          "expressionLevel": "high"
+        },
+        {
+          "name": "S100a16",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/67860",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        },
+        {
+          "name": "Grm8",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/14823",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Ntrk3 + S100a16 + Grm8",
+      "fiberTypeString": "type Aβ nerve fiber",
+      "fiberTypeStringAbbrev": "type Aβ nerve fiber",
+      "physiologyString": "low-threshold mechanosensitivity (LTM) + slowly adapting type 1 (SA1) nerve fiber + field-type cutaneous mechanosensitivity",
+      "physiologyStringAbbrev": "low-threshold mechanosensitivity (LTM) + slowly adapting type 1 (SA1) nerve fiber + field-type cutaneous mechanosensitivity",
+      "thresholdString": "low-threshold mechanosensitivity (LTM)",
+      "adaptationString": "slowly adapting type 1 (SA1) nerve fiber",
+      "functionalString": "field-type cutaneous mechanosensitivity",
+      "creLine": "Ntrk3tm3.1(cre/ERT2)Ddg/J",
+      "color": "#667eea",
+      "masterLabel": "DRG TG Ntrk3^high+S100a16 neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:922",
+          "label": "DRG TG Ntrk3^high+S100a16 human neuron",
+          "species": "human"
+        },
+        {
+          "id": "npokb:923",
+          "label": "DRG TG Ntrk3^high+S100a16 macaque neuron",
+          "species": "macaque"
+        },
+        {
+          "id": "npokb:924",
+          "label": "DRG TG Ntrk3^high+S100a16 guinea pig neuron",
+          "species": "guinea pig"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG TG Ntrk3^high+S100a16 (Bhuiyan2024)",
+          "iri": "npokb:920",
+          "id": "npokb:920"
+        }
+      ],
+      "geneBaseNames": [
+        "ntrk3",
+        "s100a16",
+        "grm8"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Ntrk3^high+S100a16",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": true,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": true,
+        "fiber_a_beta": true,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": true,
+        "species_human": false,
+        "species_macaque": false,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": true
+      }
+    },
+    {
+      "id": "npokb:922",
+      "entity": "DRG TG Ntrk3^high+S100a16 human (Bhuiyan2024)",
+      "preferredLabel": "DRG TG Ntrk3^high+S100a16 human neuron",
+      "baseClass": "neuron",
+      "species": "human",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "trigeminal ganglion",
+      "somaLocations": [
+        "trigeminal ganglion",
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "Ntrk3",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/4916",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq",
+          "expressionLevel": "high"
+        },
+        {
+          "name": "GRM8",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/2918",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Ntrk3 + GRM8",
+      "fiberTypeString": "type Aβ nerve fiber",
+      "fiberTypeStringAbbrev": "type Aβ nerve fiber",
+      "physiologyString": "low-threshold mechanosensitivity (LTM) + slowly adapting type 1 (SA1) nerve fiber + field-type cutaneous mechanosensitivity",
+      "physiologyStringAbbrev": "low-threshold mechanosensitivity (LTM) + slowly adapting type 1 (SA1) nerve fiber + field-type cutaneous mechanosensitivity",
+      "thresholdString": "low-threshold mechanosensitivity (LTM)",
+      "adaptationString": "slowly adapting type 1 (SA1) nerve fiber",
+      "functionalString": "field-type cutaneous mechanosensitivity",
+      "creLine": "",
+      "color": "#667eea",
+      "masterLabel": "DRG TG Ntrk3^high+S100a16 neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:921",
+          "label": "DRG TG Ntrk3^high+S100a16 mouse neuron",
+          "species": "mouse"
+        },
+        {
+          "id": "npokb:923",
+          "label": "DRG TG Ntrk3^high+S100a16 macaque neuron",
+          "species": "macaque"
+        },
+        {
+          "id": "npokb:924",
+          "label": "DRG TG Ntrk3^high+S100a16 guinea pig neuron",
+          "species": "guinea pig"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG TG Ntrk3^high+S100a16 (Bhuiyan2024)",
+          "iri": "npokb:920",
+          "id": "npokb:920"
+        }
+      ],
+      "geneBaseNames": [
+        "ntrk3",
+        "grm8"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Ntrk3^high+S100a16",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": true,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": true,
+        "fiber_a_beta": true,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": false,
+        "species_human": true,
+        "species_macaque": false,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": true
+      }
+    },
+    {
+      "id": "npokb:923",
+      "entity": "DRG TG Ntrk3^high+S100a16 macaque (Bhuiyan2024)",
+      "preferredLabel": "DRG TG Ntrk3^high+S100a16 macaque neuron",
+      "baseClass": "neuron",
+      "species": "macaque",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "trigeminal ganglion",
+      "somaLocations": [
+        "trigeminal ganglion",
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "NTRK3",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/697615",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq",
+          "expressionLevel": "high"
+        },
+        {
+          "name": "S100A16",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/713638",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        },
+        {
+          "name": "GRM8",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/697465",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "NTRK3 + S100A16 + GRM8",
+      "fiberTypeString": "type Aβ nerve fiber",
+      "fiberTypeStringAbbrev": "type Aβ nerve fiber",
+      "physiologyString": "low-threshold mechanosensitivity (LTM) + slowly adapting type 1 (SA1) nerve fiber + field-type cutaneous mechanosensitivity",
+      "physiologyStringAbbrev": "low-threshold mechanosensitivity (LTM) + slowly adapting type 1 (SA1) nerve fiber + field-type cutaneous mechanosensitivity",
+      "thresholdString": "low-threshold mechanosensitivity (LTM)",
+      "adaptationString": "slowly adapting type 1 (SA1) nerve fiber",
+      "functionalString": "field-type cutaneous mechanosensitivity",
+      "creLine": "",
+      "color": "#667eea",
+      "masterLabel": "DRG TG Ntrk3^high+S100a16 neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:921",
+          "label": "DRG TG Ntrk3^high+S100a16 mouse neuron",
+          "species": "mouse"
+        },
+        {
+          "id": "npokb:922",
+          "label": "DRG TG Ntrk3^high+S100a16 human neuron",
+          "species": "human"
+        },
+        {
+          "id": "npokb:924",
+          "label": "DRG TG Ntrk3^high+S100a16 guinea pig neuron",
+          "species": "guinea pig"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG TG Ntrk3^high+S100a16 (Bhuiyan2024)",
+          "iri": "npokb:920",
+          "id": "npokb:920"
+        }
+      ],
+      "geneBaseNames": [
+        "ntrk3",
+        "s100a16",
+        "grm8"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Ntrk3^high+S100a16",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": true,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": true,
+        "fiber_a_beta": true,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": false,
+        "species_human": false,
+        "species_macaque": true,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": true
+      }
+    },
+    {
+      "id": "npokb:924",
+      "entity": "DRG TG Ntrk3^high+S100a16 guinea pig (Bhuiyan2024)",
+      "preferredLabel": "DRG TG Ntrk3^high+S100a16 guinea pig neuron",
+      "baseClass": "neuron",
+      "species": "guinea pig",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "trigeminal ganglion",
+      "somaLocations": [
+        "trigeminal ganglion",
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "Ntrk3",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/100731493 high",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        },
+        {
+          "name": "S100a16",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/100724500",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Ntrk3 + S100a16",
+      "fiberTypeString": "type Aβ nerve fiber",
+      "fiberTypeStringAbbrev": "type Aβ nerve fiber",
+      "physiologyString": "low-threshold mechanosensitivity (LTM) + slowly adapting type 1 (SA1) nerve fiber + field-type cutaneous mechanosensitivity",
+      "physiologyStringAbbrev": "low-threshold mechanosensitivity (LTM) + slowly adapting type 1 (SA1) nerve fiber + field-type cutaneous mechanosensitivity",
+      "thresholdString": "low-threshold mechanosensitivity (LTM)",
+      "adaptationString": "slowly adapting type 1 (SA1) nerve fiber",
+      "functionalString": "field-type cutaneous mechanosensitivity",
+      "creLine": "",
+      "color": "#667eea",
+      "masterLabel": "DRG TG Ntrk3^high+S100a16 neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:921",
+          "label": "DRG TG Ntrk3^high+S100a16 mouse neuron",
+          "species": "mouse"
+        },
+        {
+          "id": "npokb:922",
+          "label": "DRG TG Ntrk3^high+S100a16 human neuron",
+          "species": "human"
+        },
+        {
+          "id": "npokb:923",
+          "label": "DRG TG Ntrk3^high+S100a16 macaque neuron",
+          "species": "macaque"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG TG Ntrk3^high+S100a16 (Bhuiyan2024)",
+          "iri": "npokb:920",
+          "id": "npokb:920"
+        }
+      ],
+      "geneBaseNames": [
+        "ntrk3",
+        "s100a16"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Ntrk3^high+S100a16",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": true,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": true,
+        "fiber_a_beta": true,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": false,
+        "species_human": false,
+        "species_macaque": false,
+        "species_guinea_pig": true,
+        "soma_drg": true,
+        "soma_tg": true
+      }
+    },
+    {
+      "id": "npokb:926",
+      "entity": "DRG TG Ntrk3^high+Ntrk2 mouse (Bhuiyan2024)",
+      "preferredLabel": "DRG TG Ntrk3^high+Ntrk2 mouse neuron",
+      "baseClass": "neuron",
+      "species": "mouse",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "trigeminal ganglion",
+      "somaLocations": [
+        "trigeminal ganglion",
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "Ntrk3",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/18213",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq",
+          "expressionLevel": "high"
+        },
+        {
+          "name": "Ntrk2",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/18212",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        },
+        {
+          "name": "Calb1",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/12307",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Ntrk3 + Ntrk2 + Calb1",
+      "fiberTypeString": "type Aβ nerve fiber",
+      "fiberTypeStringAbbrev": "type Aβ nerve fiber",
+      "physiologyString": "low-threshold mechanosensitivity (LTM) + rapidly adapting (RA) nerve fiber",
+      "physiologyStringAbbrev": "low-threshold mechanosensitivity (LTM) + rapidly adapting (RA) nerve fiber",
+      "thresholdString": "low-threshold mechanosensitivity (LTM)",
+      "adaptationString": "rapidly adapting (RA) nerve fiber",
+      "functionalString": "",
+      "creLine": "Npy2r-GFP/Ret-CreER",
+      "color": "#667eea",
+      "masterLabel": "DRG TG Ntrk3^high+Ntrk2 neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:927",
+          "label": "DRG TG Ntrk3^high+Ntrk2 human neuron",
+          "species": "human"
+        },
+        {
+          "id": "npokb:928",
+          "label": "DRG TG Ntrk3^high+Ntrk2 macaque neuron",
+          "species": "macaque"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG TG Ntrk3^high+Ntrk2 (Bhuiyan2024)",
+          "iri": "npokb:925",
+          "id": "npokb:925"
+        }
+      ],
+      "geneBaseNames": [
+        "ntrk3",
+        "ntrk2",
+        "calb1"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Ntrk3^high+Ntrk2",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": true,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": true,
+        "slowly_adapting": false,
+        "fiber_a_beta": true,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": true,
+        "species_human": false,
+        "species_macaque": false,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": true
+      }
+    },
+    {
+      "id": "npokb:927",
+      "entity": "DRG TG Ntrk3^high+Ntrk2 human (Bhuiyan2024)",
+      "preferredLabel": "DRG TG Ntrk3^high+Ntrk2 human neuron",
+      "baseClass": "neuron",
+      "species": "human",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "trigeminal ganglion",
+      "somaLocations": [
+        "trigeminal ganglion",
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "NTRK3",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/4916",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq",
+          "expressionLevel": "high"
+        },
+        {
+          "name": "NTRK2",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/4915",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "NTRK3 + NTRK2",
+      "fiberTypeString": "type Aβ nerve fiber",
+      "fiberTypeStringAbbrev": "type Aβ nerve fiber",
+      "physiologyString": "low-threshold mechanosensitivity (LTM) + rapidly adapting (RA) nerve fiber",
+      "physiologyStringAbbrev": "low-threshold mechanosensitivity (LTM) + rapidly adapting (RA) nerve fiber",
+      "thresholdString": "low-threshold mechanosensitivity (LTM)",
+      "adaptationString": "rapidly adapting (RA) nerve fiber",
+      "functionalString": "",
+      "creLine": "",
+      "color": "#667eea",
+      "masterLabel": "DRG TG Ntrk3^high+Ntrk2 neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:926",
+          "label": "DRG TG Ntrk3^high+Ntrk2 mouse neuron",
+          "species": "mouse"
+        },
+        {
+          "id": "npokb:928",
+          "label": "DRG TG Ntrk3^high+Ntrk2 macaque neuron",
+          "species": "macaque"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG TG Ntrk3^high+Ntrk2 (Bhuiyan2024)",
+          "iri": "npokb:925",
+          "id": "npokb:925"
+        }
+      ],
+      "geneBaseNames": [
+        "ntrk3",
+        "ntrk2"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Ntrk3^high+Ntrk2",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": true,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": true,
+        "slowly_adapting": false,
+        "fiber_a_beta": true,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": false,
+        "species_human": true,
+        "species_macaque": false,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": true
+      }
+    },
+    {
+      "id": "npokb:928",
+      "entity": "DRG TG Ntrk3^high+Ntrk2 macaque (Bhuiyan2024)",
+      "preferredLabel": "DRG TG Ntrk3^high+Ntrk2 macaque neuron",
+      "baseClass": "neuron",
+      "species": "macaque",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "trigeminal ganglion",
+      "somaLocations": [
+        "trigeminal ganglion",
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "NTRK3",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/697615",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq",
+          "expressionLevel": "high"
+        },
+        {
+          "name": "NTRK2",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/709757",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "NTRK3 + NTRK2",
+      "fiberTypeString": "type Aβ nerve fiber",
+      "fiberTypeStringAbbrev": "type Aβ nerve fiber",
+      "physiologyString": "low-threshold mechanosensitivity (LTM) + rapidly adapting (RA) nerve fiber",
+      "physiologyStringAbbrev": "low-threshold mechanosensitivity (LTM) + rapidly adapting (RA) nerve fiber",
+      "thresholdString": "low-threshold mechanosensitivity (LTM)",
+      "adaptationString": "rapidly adapting (RA) nerve fiber",
+      "functionalString": "",
+      "creLine": "",
+      "color": "#667eea",
+      "masterLabel": "DRG TG Ntrk3^high+Ntrk2 neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:926",
+          "label": "DRG TG Ntrk3^high+Ntrk2 mouse neuron",
+          "species": "mouse"
+        },
+        {
+          "id": "npokb:927",
+          "label": "DRG TG Ntrk3^high+Ntrk2 human neuron",
+          "species": "human"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG TG Ntrk3^high+Ntrk2 (Bhuiyan2024)",
+          "iri": "npokb:925",
+          "id": "npokb:925"
+        }
+      ],
+      "geneBaseNames": [
+        "ntrk3",
+        "ntrk2"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Ntrk3^high+Ntrk2",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": true,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": true,
+        "slowly_adapting": false,
+        "fiber_a_beta": true,
+        "fiber_a_delta": false,
+        "fiber_c": false,
+        "species_mouse": false,
+        "species_human": false,
+        "species_macaque": true,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": true
+      }
+    },
+    {
+      "id": "npokb:930",
+      "entity": "DRG TG Ntrk3^low+Ntrk2 mouse (Bhuiyan2024)",
+      "preferredLabel": "DRG TG Ntrk3^low+Ntrk2 mouse neuron",
+      "baseClass": "neuron",
+      "species": "mouse",
+      "circuitRole": "sensory",
+      "neurotransmitter": "",
+      "somaLocation": "trigeminal ganglion",
+      "somaLocations": [
+        "trigeminal ganglion",
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1126/sciadv.adj9173",
+      "sourceNomenclatureLabel": "Bhuiyan et al., 2024",
+      "sourceColor": "#667eea",
+      "markerGenes": [
+        {
+          "name": "Ntrk3",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/18213",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq",
+          "expressionLevel": "low"
+        },
+        {
+          "name": "Ntrk2",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/18212",
+          "expression": "",
+          "determinedBy": "Pooled scRNA-seq and snRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Ntrk3 + Ntrk2",
+      "fiberTypeString": "type Aδ nerve fiber",
+      "fiberTypeStringAbbrev": "type Aδ nerve fiber",
+      "physiologyString": "low-threshold mechanosensitivity (LTM)",
+      "physiologyStringAbbrev": "low-threshold mechanosensitivity (LTM)",
+      "thresholdString": "low-threshold mechanosensitivity (LTM)",
+      "adaptationString": "",
+      "functionalString": "",
+      "creLine": "Ntrk2-CreER",
+      "color": "#667eea",
+      "masterLabel": "DRG TG Ntrk3^low+Ntrk2 neuron",
+      "relatedCells": [
+        {
+          "id": "npokb:931",
+          "label": "DRG TG Ntrk3^low+Ntrk2 human neuron",
+          "species": "human"
+        },
+        {
+          "id": "npokb:932",
+          "label": "DRG TG Ntrk3^low+Ntrk2 macaque neuron",
+          "species": "macaque"
+        },
+        {
+          "id": "npokb:933",
+          "label": "DRG TG Ntrk3^low+Ntrk2 guinea pig neuron",
+          "species": "guinea pig"
+        }
+      ],
+      "mapsTo": [],
+      "assertedSubclassOf": [
+        {
+          "label": "DRG TG Ntrk3^low+Ntrk2 (Bhuiyan2024)",
+          "iri": "npokb:929",
+          "id": "npokb:929"
+        }
+      ],
+      "geneBaseNames": [
+        "ntrk3",
+        "ntrk2"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [],
+      "localLabel": "Ntrk3^low+Ntrk2",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": false,
+        "mechanosensitive_ltm": true,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": false,
+        "fiber_a_beta": false,
+        "fiber_a_delta": true,
+        "fiber_c": false,
+        "species_mouse": true,
+        "species_human": false,
+        "species_macaque": false,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": true
+      }
+    },
+    {
+      "id": "npokb:1063",
+      "entity": "DRG CGRP-alpha (Qi2024)",
+      "preferredLabel": "DRG CGRP-alpha mouse neuron",
+      "baseClass": "neuron",
+      "species": "mouse",
+      "circuitRole": "sensory",
+      "neurotransmitter": "peptide",
+      "somaLocation": "dorsal root ganglion",
+      "somaLocations": [
+        "dorsal root ganglion"
+      ],
+      "sensoryTerminalLocations": [],
+      "axonTerminalLocations": [],
+      "sourceNomenclature": "https://doi.org/10.1016/j.cell.2024.02.006",
+      "sourceNomenclatureLabel": "Qi et al., 2024",
+      "sourceColor": "#06b6d4",
+      "markerGenes": [
+        {
+          "name": "Calca",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/12310",
+          "expression": "",
+          "determinedBy": "scRNA-seq"
+        },
+        {
+          "name": "Trpv1",
+          "uri": "http://www.ncbi.nlm.nih.gov/gene/193034 high",
+          "expression": "high",
+          "determinedBy": "scRNA-seq"
+        },
+        {
+          "name": "Sstr2",
+          "uri": "http://uri.interlex.org/temp/uris/phenotype-indicators/Sstr2",
+          "expression": "",
+          "determinedBy": "scRNA-seq"
+        }
+      ],
+      "geneExpressionString": "Calca + Trpv1^high + Sstr2",
+      "fiberTypeString": "type C nerve fiber",
+      "fiberTypeStringAbbrev": "type C nerve fiber",
+      "physiologyString": "heat-sensitive",
+      "physiologyStringAbbrev": "heat-sensitive",
+      "thresholdString": "",
+      "adaptationString": "",
+      "functionalString": "heat-sensitive",
+      "creLine": "",
+      "color": "#06b6d4",
+      "masterLabel": "",
+      "relatedCells": [],
+      "mapsTo": [],
+      "assertedSubclassOf": [],
+      "geneBaseNames": [
+        "calca",
+        "trpv1",
+        "sstr2"
+      ],
+      "alertNotes": [],
+      "curatorNotes": [],
+      "sourceData": [
+        {
+          "label": "Qi et al., 2024",
+          "uri": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254789"
+        }
+      ],
+      "localLabel": "CGRP-alpha",
+      "subClassOf": [],
+      "clusterAttributes": {
+        "cold_sensitive": false,
+        "heat_sensitive": true,
+        "mechanosensitive_ltm": false,
+        "mechanosensitive_htm": false,
+        "proprioceptive": false,
+        "rapidly_adapting": false,
+        "slowly_adapting": false,
+        "fiber_a_beta": false,
+        "fiber_a_delta": false,
+        "fiber_c": true,
+        "species_mouse": true,
+        "species_human": false,
+        "species_macaque": false,
+        "species_guinea_pig": false,
+        "soma_drg": true,
+        "soma_tg": false
+      }
+    }
+  ],
+  "DEFAULT_GENES": [
+    {
+      "id": "gene_pvalb",
+      "base": "pvalb",
+      "display": "Pvalb",
+      "cells": [
+        "DRG Pvalb mouse neuron",
+        "DRG Pvalb human neuron",
+        "DRG Pvalb macaque neuron",
+        "DRG Pvalb guinea pig neuron",
+        "DRG proprioceptor human neuron",
+        "DRG AB SA LTMR human neuron",
+        "DRG hPEP.CHRNA7 human neuron",
+        "DRG hPropr human neuron"
+      ]
+    },
+    {
+      "id": "gene_ntrk3",
+      "base": "ntrk3",
+      "display": "Ntrk3",
+      "cells": [
+        "DRG TG Ntrk3^high+S100a16 mouse neuron",
+        "DRG TG Ntrk3^high+S100a16 human neuron",
+        "DRG TG Ntrk3^high+S100a16 macaque neuron",
+        "DRG TG Ntrk3^high+S100a16 guinea pig neuron",
+        "DRG TG Ntrk3^high+Ntrk2 mouse neuron",
+        "DRG TG Ntrk3^high+Ntrk2 human neuron",
+        "DRG TG Ntrk3^high+Ntrk2 macaque neuron",
+        "DRG TG Ntrk3^low+Ntrk2 mouse neuron",
+        "DRG TG Ntrk3^low+Ntrk2 human neuron",
+        "DRG TG Ntrk3^low+Ntrk2 macaque neuron",
+        "DRG TG Ntrk3^low+Ntrk2 guinea pig neuron",
+        "DRG A-PEP.NTRK3 S100A16 human neuron",
+        "DRG AB SA LTMR human neuron",
+        "DRG AB RA LTMR human neuron",
+        "DRG pututive Ab nociceptor human neuron",
+        "DRG nPEP.NTRK3 human neuron"
+      ]
+    },
+    {
+      "id": "gene_s100a16",
+      "base": "s100a16",
+      "display": "S100a16",
+      "cells": [
+        "DRG TG Ntrk3^high+S100a16 mouse neuron",
+        "DRG TG Ntrk3^high+S100a16 macaque neuron",
+        "DRG TG Ntrk3^high+S100a16 guinea pig neuron",
+        "DRG A-PEP.NTRK3 S100A16 human neuron"
+      ]
+    },
+    {
+      "id": "gene_grm8",
+      "base": "grm8",
+      "display": "Grm8",
+      "cells": [
+        "DRG TG Ntrk3^high+S100a16 mouse neuron",
+        "DRG TG Ntrk3^high+S100a16 human neuron",
+        "DRG TG Ntrk3^high+S100a16 macaque neuron"
+      ]
+    },
+    {
+      "id": "gene_ntrk2",
+      "base": "ntrk2",
+      "display": "Ntrk2",
+      "cells": [
+        "DRG TG Ntrk3^high+Ntrk2 mouse neuron",
+        "DRG TG Ntrk3^high+Ntrk2 human neuron",
+        "DRG TG Ntrk3^high+Ntrk2 macaque neuron",
+        "DRG TG Ntrk3^low+Ntrk2 mouse neuron",
+        "DRG TG Ntrk3^low+Ntrk2 human neuron",
+        "DRG TG Ntrk3^low+Ntrk2 macaque neuron",
+        "DRG TG Ntrk3^low+Ntrk2 guinea pig neuron",
+        "DRG AB RA LTMR human neuron",
+        "DRG Ad LTMR human neuron"
+      ]
+    },
+    {
+      "id": "gene_calb1",
+      "base": "calb1",
+      "display": "Calb1",
+      "cells": [
+        "DRG TG Ntrk3^high+Ntrk2 mouse neuron",
+        "DRG Ab RA-LTMR mouse neuron"
+      ]
+    },
+    {
+      "id": "gene_calca",
+      "base": "calca",
+      "display": "Calca",
+      "cells": [
+        "DRG TG Calca+Smr2 mouse neuron",
+        "DRG TG Calca+Smr2 human neuron",
+        "DRG TG Calca+Smr2 macaque neuron",
+        "DRG TG Calca+Bmpr1b mouse neuron",
+        "DRG TG Calca+Bmpr1b human neuron",
+        "DRG TG Calca+Bmpr1b macaque neuron",
+        "DRG TG Calca+Sstr2 mouse neuron",
+        "DRG TG Calca+Sstr2 human neuron",
+        "DRG TG Calca+Sstr2 macaque neuron",
+        "DRG TG Calca+Oprk1 mouse neuron",
+        "DRG TG Calca+Adra2a mouse neuron",
+        "DRG TG Calca+Adra2a human neuron",
+        "DRG Calca+Dcn mouse neuron",
+        "DRG hSST human neuron",
+        "DRG hPEP.O human neuron",
+        "DRG CGRP-alpha mouse neuron",
+        "DRG CGRP-eta mouse neuron",
+        "DRG CGRP-gamma mouse neuron",
+        "DRG CGRP-zeta mouse neuron"
+      ]
+    },
+    {
+      "id": "gene_trpv1",
+      "base": "trpv1",
+      "display": "Trpv1",
+      "cells": [
+        "DRG TG Mrgpra3+Trpv1 mouse neuron",
+        "DRG hNP2 human neuron",
+        "DRG hSST human neuron",
+        "DRG hPEP.TRPV1/A1.1 human neuron",
+        "DRG hPEP.TRPV1/A1.2 human neuron",
+        "DRG CGRP-alpha mouse neuron",
+        "DRG CGRP-theta1 mouse neuron",
+        "DRG Sst mouse neuron"
+      ]
+    },
+    {
+      "id": "gene_sstr2",
+      "base": "sstr2",
+      "display": "Sstr2",
+      "cells": [
+        "DRG TG Calca+Sstr2 mouse neuron",
+        "DRG PEP1.1.a mouse neuron",
+        "DRG PEP1.1.b mouse neuron",
+        "DRG CGRP-alpha mouse neuron"
+      ]
+    }
+  ],
+  "DEFAULT_SOURCES": {
+    "https://doi.org/10.1126/sciadv.adj9173": {
+      "color": "#667eea",
+      "label": "Bhuiyan et al., 2024",
+      "count": 54
+    },
+    "https://www.biorxiv.org/content/10.1101/2025.11.05.686654v1": {
+      "color": "#f59e0b",
+      "label": "Bhuiyan et al., 2025",
+      "count": 32
+    },
+    "https://doi.org/10.1126/scitranslmed.abj8186": {
+      "color": "#22c55e",
+      "label": "Tavares-Ferreira et al., 2022",
+      "count": 12
+    },
+    "https://doi.org/10.1038/s41593-024-01794-1": {
+      "color": "#ef4444",
+      "label": "Yu et al., 2024",
+      "count": 16
+    },
+    "https://doi.org/10.1038/s42003-025-08315-1": {
+      "color": "#8b5cf6",
+      "label": "Krauter et al., 2025",
+      "count": 22
+    },
+    "https://doi.org/10.1016/j.cell.2024.02.006": {
+      "color": "#06b6d4",
+      "label": "Qi et al., 2024",
+      "count": 17
+    }
+  }
+}

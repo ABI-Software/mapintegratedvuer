@@ -55,8 +55,9 @@ import RetrieveContextCardMixin from '../mixins/RetrieveContextCardMixin.js';
  * ## Cell Type Explorer URL
  *
  * The sidebar's Cell Type Explorer can be opened from the page URL, e.g. from links in the
- * NervoSensus app. All parameters are optional; any of them opens the Cell Type Explorer, on
- * the map given by the other parameters (e.g. `type=ac`) or the default map.
+ * NervoSensus app. All parameters are optional; any of them opens the Cell Type Explorer, in
+ * the Cell Type viewing mode, on the map given by the other parameters (e.g. `type=ac`) or the
+ * default map.
  *
  * | Parameter | Example | Opens |
  * | --- | --- | --- |
@@ -467,14 +468,14 @@ export default {
     },
     /**
      * @public
-     * Open the sidebar's Cell Type Explorer, e.g. from the page URL (see the
-     * "Cell Type Explorer URL" section in the docs).
+     * Open the sidebar's Cell Type Explorer in the Cell Type viewing mode, e.g. from the page
+     * URL (see the "Cell Type Explorer URL" section in the docs).
      * @arg `options.cellTypeId` the cell type to open, e.g. `npokb:916` (optional)
      * @arg `options.query` the search text (optional)
      * @arg `options.filters` filters (optional), each with a `facet` and a `term`: `Species`, `Soma location`, `Gene` or `Source`
      */
     openCellTypeExplorer: function ({ cellTypeId = '', query = '', filters = [] } = {}) {
-      return this.$refs.flow.openCellCardExplorer({ cellTypeId, query, filters });
+      return this.$refs.flow.openCellTypeExplorerFromLink({ cellTypeId, query, filters });
     },
     /**
      * @public
