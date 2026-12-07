@@ -34,7 +34,7 @@ pnpm-debug.log*
 .env.*.local
 
 # Test artifacts
-test_html/
+test-html/
 coverage/
 .nyc_output/
 cypress/videos/
