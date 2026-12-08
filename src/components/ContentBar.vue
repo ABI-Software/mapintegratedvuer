@@ -23,7 +23,10 @@
             :key="entry.id"
             :label="getTitle(entry)"
             :value="entry.id"
-          />
+          >
+            {{ getTitle(entry) }}
+            <el-icon v-if="isIdVisible(entry.id)" class="option-icon"><el-icon-view /></el-icon>
+          </el-option>
         </el-select>
         <div v-else class="toolbar-title shrink">
           {{ getEntryTitle(entry) }}
@@ -159,7 +162,11 @@ import { useSplitFlowStore } from '../stores/splitFlow';
 import ContextCard from './ContextCard.vue';
 import FlatmapContextCard from './FlatmapContextCard.vue';
 import ScreenshotPopover from './ScreenshotPopover.vue';
-import { ArrowDown as ElIconArrowDown, ArrowUp as ElIconArrowUp } from '@element-plus/icons-vue';
+import {
+  ArrowDown as ElIconArrowDown,
+  ArrowUp as ElIconArrowUp,
+  View as ElIconView,
+} from '@element-plus/icons-vue';
 import tagging from '../services/tagging';
 import { helpModeDirective } from '@abi-software/map-utilities';
 
@@ -168,6 +175,7 @@ export default {
   components: {
     ElIconArrowDown,
     ElIconArrowUp,
+    ElIconView,
     ContextCard,
     FlatmapContextCard,
     MapSvgIcon,
@@ -341,6 +349,9 @@ export default {
       const character = ' (' + String.fromCharCode(65 + id) + ')';
       return character;
     },
+    isIdVisible: function (id) {
+      return this.splitFlowStore.isPaneActive(id);
+    },
     openSourceInfo: function () {
       if (this.entry.doi) {
         const returnedAction = {
@@ -507,6 +518,11 @@ export default {
       line-height: 24px;
       color: $lightGrey;
     }
+  }
+
+  .option-icon {
+    margin-left: 4px;
+    top: 2px;
   }
 
   i .select-box :deep(.el-input__icon) {

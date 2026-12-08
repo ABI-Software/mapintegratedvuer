@@ -223,9 +223,13 @@ export const useSplitFlowStore = defineStore('splitFlow', {
         customLayout: state.customLayout,
       };
     },
-    isPaneActive: (state) => (panelName) => {
+    isPaneActive: (state) => (id) => {
+      const paneName = state.getPaneNameById(id);
+      if (paneName === undefined) {
+        return false;
+      }
       const layout = presetLayouts(state.activeView);
-      return Object.keys(layout).includes(panelName);
+      return Object.keys(layout).includes(paneName);
     },
   },
   actions: {
