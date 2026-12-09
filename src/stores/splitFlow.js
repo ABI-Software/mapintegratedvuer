@@ -287,7 +287,7 @@ export const useSplitFlowStore = defineStore('splitFlow', {
       }
     },
     removeHighlightId(id) {
-      const index = this.highlightedIds.findIndex(i => i === id);
+      const index = this.highlightedIds.findIndex((i) => i === id);
       if (index !== -1) {
         this.highlightedIds.splice(index, 1);
       }

@@ -234,10 +234,10 @@ export default {
       }
       return '';
     },
-    hasSourceInfo: function() {
+    hasSourceInfo: function () {
       return this.entry.doi || this.entry.connectivityInfo;
     },
-    helpDelay: function() {
+    helpDelay: function () {
       return this.settingsStore.helpDelay;
     },
     activeView: function () {
@@ -351,10 +351,10 @@ export default {
       const character = ' (' + String.fromCharCode(65 + id) + ')';
       return character;
     },
-    hoverOn: function(id) {
+    hoverOn: function (id) {
       this.splitFlowStore.addHighlightId(id);
     },
-    hoverOff: function(id) {
+    hoverOff: function (id) {
       this.splitFlowStore.removeHighlightId(id);
     },
     isIdVisible: function (id) {
