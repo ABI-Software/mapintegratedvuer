@@ -1,6 +1,9 @@
 <template>
   <div
-    class="content-container"
+    :class="[
+      { highlighted: isHighlighted },
+      'content-container'
+    ]"
     @mouseover="mouseHovered = true"
     @mouseleave="mouseHovered = false"
   >
@@ -220,6 +223,10 @@ export default {
           return this.entry.type;
       }
     },
+    isHighlighted() {
+      console.log(this.splitFlowStore.highlightedIds, this.splitFlowStore.highlightedIds.includes(this.entry.id))
+      return this.splitFlowStore.highlightedIds.includes(this.entry.id);
+    }
   },
 };
 </script>

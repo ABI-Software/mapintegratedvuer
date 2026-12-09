@@ -132,6 +132,7 @@ const findKeyWithId = (layout, id) => {
 const getOriginalState = () => {
   return {
     activeView: 'singlepanel',
+    highlightedIds: [],
     idNamePair: {},
     viewIcons: [
       { icon: 'singlepanel', name: 'Single view', min: 1 },
@@ -278,6 +279,17 @@ export const useSplitFlowStore = defineStore('splitFlow', {
       }
       if (emitSpeciesChanged) {
         this.updateSplitPanels();
+      }
+    },
+    addHighlightId(id) {
+      if (!this.highlightedIds.includes(id)) {
+        this.highlightedIds.push(id);
+      }
+    },
+    removeHighlightId(id) {
+      const index = this.highlightedIds.findIndex(i => i === id);
+      if (index !== -1) {
+        this.highlightedIds.splice(index, 1);
       }
     },
     setSplitter(payload) {

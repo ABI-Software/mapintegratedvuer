@@ -24,8 +24,10 @@
             :label="getTitle(entry)"
             :value="entry.id"
           >
-            {{ getTitle(entry) }}
-            <el-icon v-if="isIdVisible(entry.id)" class="option-icon"><el-icon-view /></el-icon>
+            <div @mouseenter="hoverOn(entry.id)" @mouseleave="hoverOff(entry.id)">
+              {{ getTitle(entry) }}
+              <el-icon v-if="isIdVisible(entry.id)" class="option-icon"><el-icon-view /></el-icon>
+            </div>
           </el-option>
         </el-select>
         <div v-else class="toolbar-title shrink">
@@ -232,10 +234,10 @@ export default {
       }
       return '';
     },
-    hasSourceInfo() {
+    hasSourceInfo: function() {
       return this.entry.doi || this.entry.connectivityInfo;
     },
-    helpDelay() {
+    helpDelay: function() {
       return this.settingsStore.helpDelay;
     },
     activeView: function () {
@@ -348,6 +350,12 @@ export default {
       // starts from char 'A'
       const character = ' (' + String.fromCharCode(65 + id) + ')';
       return character;
+    },
+    hoverOn: function(id) {
+      this.splitFlowStore.addHighlightId(id);
+    },
+    hoverOff: function(id) {
+      this.splitFlowStore.removeHighlightId(id);
     },
     isIdVisible: function (id) {
       return this.splitFlowStore.isPaneActive(id);
