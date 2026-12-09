@@ -1,6 +1,6 @@
 <template>
   <div
-    :class="[{ highlighted: isHighlighted }, 'content-container']"
+    :class="[{ highlighted: isHighlighted, preview }, 'content-container']"
     @mouseover="mouseHovered = true"
     @mouseleave="mouseHovered = false"
   >
@@ -28,7 +28,7 @@
           :is="viewerType"
           :entry="entry"
           :mouseHovered="mouseHovered"
-          :visible="visible"
+          :visible="visible || preview"
           :lazy="true"
           ref="viewer"
           @flatmap-provenance-ready="flatmapProvenanceReady"
@@ -69,6 +69,14 @@ export default {
     visible: {
       type: Boolean,
       default: true,
+    },
+    /**
+     * Shown as a floating preview while not in an active pane.
+     * The viewer renders, but the pane is not treated as visible by the parent.
+     */
+    preview: {
+      type: Boolean,
+      default: false,
     },
   },
   components: {
@@ -224,6 +232,12 @@ export default {
       return this.splitFlowStore.highlightedIds.includes(this.entry.id);
     },
   },
+  watch: {
+    preview: function (preview) {
+      // The viewer may have been created without a size.
+      if (preview) this.$nextTick(() => this.onResize());
+    },
+  },
 };
 </script>
 
@@ -259,6 +273,14 @@ export default {
 .content-container {
   height: 100%;
   width: 100%;
+  &.preview {
+    .toolbar {
+      display: none;
+    }
+    .component-container {
+      height: 100%;
+    }
+  }
   &.highlighted::after {
     content: '';
     position: absolute;

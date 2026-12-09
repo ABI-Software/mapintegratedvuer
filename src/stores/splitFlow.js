@@ -133,6 +133,8 @@ const getOriginalState = () => {
   return {
     activeView: 'singlepanel',
     highlightedIds: [],
+    // Inactive viewer shown as a floating preview, with the rects it is placed next to.
+    preview: { id: null, anchor: null },
     idNamePair: {},
     viewIcons: [
       { icon: 'singlepanel', name: 'Single view', min: 1 },
@@ -290,6 +292,17 @@ export const useSplitFlowStore = defineStore('splitFlow', {
       const index = this.highlightedIds.findIndex((i) => i === id);
       if (index !== -1) {
         this.highlightedIds.splice(index, 1);
+      }
+    },
+    setPreview(payload) {
+      this.preview = { id: payload.id, anchor: payload.anchor };
+    },
+    /**
+     * Clear the preview, only if it is showing `id` when one is given.
+     */
+    clearPreview(id) {
+      if (id === undefined || this.preview.id === id) {
+        this.preview = { id: null, anchor: null };
       }
     },
     setSplitter(payload) {
