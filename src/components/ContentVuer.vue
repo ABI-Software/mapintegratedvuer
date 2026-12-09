@@ -263,6 +263,15 @@ export default {
 .content-container {
   height: 100%;
   width: 100%;
+  &.highlighted::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid #8300bf;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 7;
+  }
 }
 
 .open-scaffold {
