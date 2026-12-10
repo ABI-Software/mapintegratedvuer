@@ -14,6 +14,7 @@
         @resource-selected="resourceSelected"
         @species-changed="speciesChanged"
         :visible="isIdVisible(entry.id)"
+        :preview="isIdPreviewed(entry.id)"
       />
     </div>
   </div>
@@ -29,6 +30,12 @@ import { useSettingsStore } from '../stores/settings';
 import { useConnectivitiesStore } from '../stores/connectivities';
 import { queryPathsByRoute, queryAllConnectedPaths } from '@abi-software/map-utilities';
 import { getLatestFlatmap } from './scripts/utilities.js';
+
+// Floating preview of an inactive viewer. The viewer is laid out at a size closer
+// to a real pane and scaled down, so the map and its controls keep their proportions.
+const PREVIEW_LAYOUT_SIZE = { width: 800, height: 600 };
+const PREVIEW_SCALE = 0.4;
+const PREVIEW_GAP = 8;
 
 export default {
   name: 'SplitDialog',
@@ -64,6 +71,8 @@ export default {
     getClass: function (id) {
       if (this.isIdVisible(id)) {
         return this.getRefsName(id);
+      } else if (this.isIdPreviewed(id)) {
+        return 'preview';
       } else {
         return 'inactive';
       }
@@ -84,11 +93,40 @@ export default {
         height/width. The width, height and positon of the
         viewer should take that into account.
       */
+      if (this.isIdPreviewed(id)) {
+        return this.getPreviewStyle();
+      }
       const refName = this.getRefsName(id);
       if (refName && refName in this.styles && this.styles[refName]) {
         return this.styles[refName];
       }
       return {};
+    },
+    /**
+     * Place the preview beside the dropdown, level with the hovered option,
+     * on whichever side has room and kept inside the container.
+     */
+    getPreviewStyle: function () {
+      const anchor = this.splitFlowStore.preview.anchor;
+      const container = this.$refs.tabContainer;
+      if (!anchor || !container) return {};
+      const bound = container.getBoundingClientRect();
+      const width = PREVIEW_LAYOUT_SIZE.width * PREVIEW_SCALE;
+      const height = PREVIEW_LAYOUT_SIZE.height * PREVIEW_SCALE;
+      let left = anchor.dropdown.right + PREVIEW_GAP;
+      if (left + width > bound.right) {
+        const flipped = anchor.dropdown.left - PREVIEW_GAP - width;
+        left = flipped >= bound.left ? flipped : bound.right - width;
+      }
+      left = Math.max(bound.left, left);
+      const top = Math.max(bound.top, Math.min(anchor.option.top, bound.bottom - height));
+      return {
+        width: `${PREVIEW_LAYOUT_SIZE.width}px`,
+        height: `${PREVIEW_LAYOUT_SIZE.height}px`,
+        left: `${left - bound.left}px`,
+        top: `${top - bound.top}px`,
+        transform: `scale(${PREVIEW_SCALE})`,
+      };
     },
     getActiveContents: function () {
       const activeContents = [];
@@ -112,12 +150,10 @@ export default {
         .map(({ content }) => content);
     },
     isIdVisible: function (id) {
-      const paneName = this.splitFlowStore.getPaneNameById(id);
-      let visible = false;
-      if (paneName !== undefined) {
-        visible = this.splitFlowStore.isPaneActive(paneName);
-      }
-      return visible;
+      return this.splitFlowStore.isPaneActive(id);
+    },
+    isIdPreviewed: function (id) {
+      return this.splitFlowStore.preview.id === id && !this.isIdVisible(id);
     },
     getContentsWithId: function (id) {
       let contents = this.$refs['content'];
@@ -757,6 +793,17 @@ export default {
   background: rgba(255, 255, 255, 1);
   visibility: visible;
   opacity: 1;
+
+  &.preview {
+    transform-origin: top left;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+    // Scaled down with the viewer, so thicker than it appears.
+    outline: 3px solid $app-primary-color;
+    outline-offset: -3px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.4);
+  }
 
   &.inactive {
     // display: none;
