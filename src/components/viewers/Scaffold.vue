@@ -225,8 +225,13 @@ export default {
       }
     },
     onResize: function () {
+      // Resize the renderer now. Its own size detection can take seconds to notice
+      // a pane shown again after being hidden, leaving the canvas at 1 x 1 until then.
+      this.$refs.scaffold?.forceResize?.();
       if (!this.scaffoldCamera) {
-        this.scaffoldCamera = markRaw(this.$refs.scaffold?.$module?.scene?.getZincCameraControls());
+        // Not available until the scaffold has been created.
+        const controls = this.$refs.scaffold?.$module?.scene?.getZincCameraControls();
+        if (controls) this.scaffoldCamera = markRaw(controls);
       }
       if (this.scaffoldCamera) {
         this.scaffoldCamera.onResize();

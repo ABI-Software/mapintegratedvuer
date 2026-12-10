@@ -232,11 +232,18 @@ export default {
       return this.splitFlowStore.highlightedIds.includes(this.entry.id);
     },
   },
-  watch: {
-    preview: function (preview) {
-      // The viewer may have been created without a size.
-      if (preview) this.$nextTick(() => this.onResize());
-    },
+  mounted: function () {
+    // Tell the viewer whenever its area changes size, e.g. when the pane is shown,
+    // previewed, swapped or dragged. Viewers cannot be relied on to notice by themselves
+    // after being hidden.
+    this._resizeObserver = new ResizeObserver((entries) => {
+      const { width, height } = entries[0].contentRect;
+      if (width > 0 && height > 0) this.onResize();
+    });
+    this._resizeObserver.observe(this.$refs.container);
+  },
+  beforeUnmount: function () {
+    this._resizeObserver?.disconnect();
   },
 };
 </script>
