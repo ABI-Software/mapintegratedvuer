@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div class="mapintegratedvuer-app">
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css?family=Asap:400,400i,500,600,700&display=swap"
@@ -490,7 +490,7 @@ export default {
 $button-container-size: 50px;
 $gap: 24px;
 
-#app {
+.mapintegratedvuer-app {
   height: 100%;
   width: 100%;
   position: absolute;
