@@ -1,6 +1,6 @@
 {
   "name": "@abi-software/mapintegratedvuer",
-  "version": "1.25.0",
+  "version": "1.26.1",
   "license": "Apache-2.0",
   "engines": {
     "node": "^24.20.0"
@@ -61,9 +61,9 @@
     "@abi-software/flatmapvuer": "1.22.0",
     "@abi-software/map-side-bar": "2.21.0",
     "@abi-software/map-utilities": "1.15.0",
-    "@abi-software/plotvuer": "1.4.0",
+    "@abi-software/plotvuer": "2.0.1",
     "@abi-software/scaffoldvuer": "2.2.0",
-    "@abi-software/simulationvuer": "4.4.0",
+    "@abi-software/simulationvuer": "4.10.0",
     "@abi-software/sparc-annotation": "0.3.2",
     "@abi-software/svg-sprite": "1.4.0",
     "@element-plus/icons-vue": "^2.3.2",
