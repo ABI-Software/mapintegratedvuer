@@ -17,13 +17,19 @@
           }"
           popper-class="viewer_dropdown"
           @change="viewerChanged($event)"
+          @visible-change="chooserVisibleChanged"
         >
           <el-option
             v-for="entry in entries"
             :key="entry.id"
             :label="getTitle(entry)"
             :value="entry.id"
-          />
+          >
+            <div @mouseenter="hoverOn(entry.id, $event)" @mouseleave="hoverOff(entry.id)">
+              {{ getTitle(entry) }}
+              <el-icon v-if="isIdVisible(entry.id)" class="option-icon"><el-icon-view /></el-icon>
+            </div>
+          </el-option>
         </el-select>
         <div v-else class="toolbar-title shrink">
           {{ getEntryTitle(entry) }}
@@ -159,15 +165,23 @@ import { useSplitFlowStore } from '../stores/splitFlow';
 import ContextCard from './ContextCard.vue';
 import FlatmapContextCard from './FlatmapContextCard.vue';
 import ScreenshotPopover from './ScreenshotPopover.vue';
-import { ArrowDown as ElIconArrowDown, ArrowUp as ElIconArrowUp } from '@element-plus/icons-vue';
+import {
+  ArrowDown as ElIconArrowDown,
+  ArrowUp as ElIconArrowUp,
+  View as ElIconView,
+} from '@element-plus/icons-vue';
 import tagging from '../services/tagging';
 import { helpModeDirective } from '@abi-software/map-utilities';
+
+// Delay before previewing a hovered viewer
+const PREVIEW_DELAY = 300;
 
 export default {
   name: 'ContentBar',
   components: {
     ElIconArrowDown,
     ElIconArrowUp,
+    ElIconView,
     ContextCard,
     FlatmapContextCard,
     MapSvgIcon,
@@ -224,10 +238,10 @@ export default {
       }
       return '';
     },
-    hasSourceInfo() {
+    hasSourceInfo: function () {
       return this.entry.doi || this.entry.connectivityInfo;
     },
-    helpDelay() {
+    helpDelay: function () {
       return this.settingsStore.helpDelay;
     },
     activeView: function () {
@@ -341,6 +355,41 @@ export default {
       const character = ' (' + String.fromCharCode(65 + id) + ')';
       return character;
     },
+    hoverOn: function (id, event) {
+      this.splitFlowStore.addHighlightId(id);
+      this._hoveredId = id;
+      clearTimeout(this._previewTimer);
+      if (this.splitFlowStore.isPaneActive(id)) return;
+      // Inactive viewers are shown in a floating preview next to the dropdown.
+      const option = event?.currentTarget?.closest('.el-select-dropdown__item');
+      const dropdown = option?.closest('.el-select-dropdown');
+      if (!option || !dropdown) return;
+      this._previewTimer = setTimeout(() => {
+        if (!option.isConnected) return;
+        this.splitFlowStore.setPreview({
+          id,
+          anchor: {
+            option: option.getBoundingClientRect(),
+            dropdown: dropdown.getBoundingClientRect(),
+          },
+        });
+      }, PREVIEW_DELAY);
+    },
+    hoverOff: function (id) {
+      clearTimeout(this._previewTimer);
+      this.splitFlowStore.removeHighlightId(id);
+      this.splitFlowStore.clearPreview(id);
+      if (this._hoveredId === id) this._hoveredId = undefined;
+    },
+    chooserVisibleChanged: function (visible) {
+      // `mouseleave` does not fire when the dropdown closes under the pointer.
+      if (!visible && this._hoveredId !== undefined) {
+        this.hoverOff(this._hoveredId);
+      }
+    },
+    isIdVisible: function (id) {
+      return this.splitFlowStore.isPaneActive(id);
+    },
     openSourceInfo: function () {
       if (this.entry.doi) {
         const returnedAction = {
@@ -408,6 +457,8 @@ export default {
   },
   beforeUnmount: function () {
     clearTimeout(this._chooserTimer);
+    if (this._hoveredId !== undefined) this.hoverOff(this._hoveredId);
+    clearTimeout(this._previewTimer);
   },
 };
 </script>
@@ -507,6 +558,11 @@ export default {
       line-height: 24px;
       color: $lightGrey;
     }
+  }
+
+  .option-icon {
+    margin-left: 4px;
+    top: 2px;
   }
 
   i .select-box :deep(.el-input__icon) {

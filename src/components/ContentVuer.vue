@@ -1,6 +1,6 @@
 <template>
   <div
-    class="content-container"
+    :class="[{ highlighted: isHighlighted, preview }, 'content-container']"
     @mouseover="mouseHovered = true"
     @mouseleave="mouseHovered = false"
   >
@@ -28,7 +28,7 @@
           :is="viewerType"
           :entry="entry"
           :mouseHovered="mouseHovered"
-          :visible="visible"
+          :visible="visible || preview"
           :lazy="true"
           ref="viewer"
           @flatmap-provenance-ready="flatmapProvenanceReady"
@@ -69,6 +69,14 @@ export default {
     visible: {
       type: Boolean,
       default: true,
+    },
+    /**
+     * Shown as a floating preview while not in an active pane.
+     * The viewer renders, but the pane is not treated as visible by the parent.
+     */
+    preview: {
+      type: Boolean,
+      default: false,
     },
   },
   components: {
@@ -220,6 +228,22 @@ export default {
           return this.entry.type;
       }
     },
+    isHighlighted() {
+      return this.splitFlowStore.highlightedIds.includes(this.entry.id);
+    },
+  },
+  mounted: function () {
+    // Tell the viewer whenever its area changes size, e.g. when the pane is shown,
+    // previewed, swapped or dragged. Viewers cannot be relied on to notice by themselves
+    // after being hidden.
+    this._resizeObserver = new ResizeObserver((entries) => {
+      const { width, height } = entries[0].contentRect;
+      if (width > 0 && height > 0) this.onResize();
+    });
+    this._resizeObserver.observe(this.$refs.container);
+  },
+  beforeUnmount: function () {
+    this._resizeObserver?.disconnect();
   },
 };
 </script>
@@ -256,6 +280,23 @@ export default {
 .content-container {
   height: 100%;
   width: 100%;
+  &.preview {
+    .toolbar {
+      display: none;
+    }
+    .component-container {
+      height: 100%;
+    }
+  }
+  &.highlighted::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid #8300bf;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 7;
+  }
 }
 
 .open-scaffold {
